@@ -203,25 +203,62 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
 }
 const __nuxt_component_1 = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$8], ["__scopeId", "data-v-765fa2a4"]]);
 const _sfc_main$8 = {
+  props: {
+    projectStage: String
+  },
   mounted() {
+    if (this.projectStage === "cards") {
+      this.$el.snap = false;
+    }
     this.$snap.addElement(this.$el);
   }
 };
-const _hoisted_1$7 = { class: "ic-fh-section ic-scroll-filler" };
 function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
-  return openBlock(), createElementBlock("div", _hoisted_1$7);
+  return openBlock(), createElementBlock("div", {
+    class: normalizeClass([
+      "ic-fh-section ic-scroll-filler",
+      $props.projectStage && "project-scroll-" + $props.projectStage
+    ])
+  }, null, 2);
 }
 const __nuxt_component_2 = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$7], ["__scopeId", "data-v-458c9b24"]]);
+const clampProjectProgress = (value) => Math.max(0, Math.min(1, value));
+const projectCardPositions = [
+  [-1, -0.5], [0, -0.5], [1, -0.5], [-0.5, 0.5], [0.5, 0.5]
+];
 const _sfc_main$7 = {
   data() {
     return {
       settingsProperty: void 0,
-      timeref: void 0
+      timeref: void 0,
+      projectTimecode: 0
     };
+  },
+  computed: {
+    projectCardProgress() {
+      const progress = clampProjectProgress((this.projectTimecode - 4.04) / 1.48);
+      return progress ** 3 * (progress * (6 * progress - 15) + 10);
+    },
+    projectDeckOpacity() {
+      return clampProjectProgress((this.projectTimecode - 3.85) / 0.15)
+        * clampProjectProgress((6.48 - this.projectTimecode) / 0.76);
+    }
+  },
+  methods: {
+    updateProjectTimecode({ scrollTimecode }) {
+      this.projectTimecode = scrollTimecode;
+    },
+    scrollToProject(id) {
+      this.$scrollTo(document.getElementById(id));
+    }
+  },
+  beforeUnmount() {
+    this.$lenisEmitter.off("currenTime", this.updateProjectTimecode);
   },
   async mounted() {
     if (document) {
       this.$snap.addElement(this.$el);
+      this.$lenisEmitter.on("currenTime", this.updateProjectTimecode);
       if (!window.location.href.includes("?no-worker")) {
         const { overrideStorage, startTracking, reactiveSchema } = await __vitePreload(async () => {
           const { overrideStorage: overrideStorage2, startTracking: startTracking2, reactiveSchema: reactiveSchema2 } = await import("./DgMwaBu5.js").then((n) => n.D);
@@ -262,6 +299,9 @@ const _hoisted_2$6 = ["innerHTML"];
 const _hoisted_3$6 = ["innerHTML"];
 const _hoisted_4$6 = { ref: "second_step" };
 function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
+  const progress = $options.projectCardProgress;
+  const deckOpacity = $options.projectDeckOpacity;
+  const cardsReady = progress > 0.84 && deckOpacity > 0.65;
   return openBlock(), createElementBlock("div", _hoisted_1$6, [
     $data.settingsProperty && $data.timeref > 1 ? (openBlock(), createElementBlock("div", {
       key: 0,
@@ -269,7 +309,7 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
       style: normalizeStyle({
         "--progress": $data.settingsProperty.ovfhProgress,
         "--y": $data.settingsProperty.ovfhY,
-        "--opacity": $data.settingsProperty.ovfhOpacity
+        "--opacity": $data.settingsProperty.ovfhOpacity * (1 - clampProjectProgress(progress * 2.4))
       })
     }, [
       createBaseVNode("h1", {
@@ -281,7 +321,37 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
         innerHTML: _ctx.$t("homeOVFH.description")
       }, null, 8, _hoisted_3$6)
     ], 4)) : createCommentVNode("", true),
-    createBaseVNode("div", _hoisted_4$6, null, 512)
+    createBaseVNode("div", _hoisted_4$6, null, 512),
+    deckOpacity > 0 ? (openBlock(), createElementBlock("nav", {
+        class: normalizeClass(["project-deck", cardsReady && "project-deck--ready"]),
+        "aria-label": "Explore our projects",
+        inert: !cardsReady,
+        style: normalizeStyle({
+          "--deck-progress": progress,
+          "--deck-opacity": deckOpacity,
+          "--card-content": clampProjectProgress((progress - 0.45) / 0.55)
+        })
+      }, horizons.map((project, index) => {
+        const [mobileColumn, mobileRow] = projectCardPositions[index];
+        const label = _ctx.$t(project.copy + ".title").replace(/\.$/, "");
+        return createBaseVNode("a", {
+          key: project.id,
+          class: "project-deck__card",
+          href: "#" + project.id,
+          onClick: withModifiers(() => $options.scrollToProject(project.id), ["prevent"]),
+          style: normalizeStyle({
+            "--slot": index - 2,
+            "--mobile-column": mobileColumn,
+            "--mobile-row": mobileRow
+          })
+        }, [
+          createBaseVNode("span", { class: "project-deck__face" }, [
+            createBaseVNode("span", { class: "project-deck__art", "aria-hidden": "true" }),
+            createBaseVNode("span", { class: "project-deck__label" }, label),
+            createBaseVNode("span", { class: "project-deck__arrow", "aria-hidden": "true" }, "↗")
+          ])
+        ]);
+      }), 16)) : createCommentVNode("", true)
   ]);
 }
 const __nuxt_component_3 = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$6]]);
@@ -903,7 +973,8 @@ const _sfc_main = {
         createVNode(_component_HomeHeader),
         createVNode(_component_HomeEarthScroll),
         createVNode(_component_HomeOVFH),
-        createVNode(_component_HomeEarthScroll),
+        createVNode(_component_HomeEarthScroll, { projectStage: "intro" }),
+        createVNode(_component_HomeEarthScroll, { projectStage: "cards" }),
         (openBlock(true), createElementBlock(Fragment, null, renderList(unref(horizons), (horizon, index) => {
           return openBlock(), createBlock(_component_HomeHorizon, {
             key: horizon.id,

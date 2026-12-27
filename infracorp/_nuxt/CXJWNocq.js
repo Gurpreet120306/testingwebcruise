@@ -16808,6 +16808,23 @@ let touchState = {
   // this gesture has reached the edge of a free section: it stops there
 };
 let targets = () => Array.from(snap.elements.values()).filter((e) => !e.element.snapSkip && e.element.isConnected);
+function scrollTiming(position, viewportHeight = window.innerHeight) {
+  const scrollTimecode = 1 + position / viewportHeight;
+  let lerpedTimecode = scrollTimecode;
+  if (scrollTimecode > 4 && wrapper.querySelector(".project-scroll-cards")) {
+    // The Projects showcase adds 162vh before the first project section.
+    const cues = [[4, 4], [4.52, 4.42], [5.62, 4.48], [6.62, 5]];
+    const next = cues.findIndex(([scrollCue]) => scrollTimecode <= scrollCue);
+    if (next < 0) {
+      lerpedTimecode = scrollTimecode - 1.62;
+    } else {
+      const [start, from] = cues[next - 1];
+      const [end, to] = cues[next];
+      lerpedTimecode = from + (to - from) * (scrollTimecode - start) / (end - start);
+    }
+  }
+  return { lerpedTimecode, scrollTimecode };
+}
 let mostVisibleAt = (elementsArray, viewportTop) => {
   return elementsArray.reduce((mostProminent, e) => {
     const elementTop = e.rect.y + (e.snapOffset || 0);
@@ -16895,9 +16912,7 @@ let scrollHandler = (delta, isTouchEnd = false, isIntentional = true) => {
         scroll.target = scrollTo;
         scroll.target = Math.max(scroll.target, 0);
         scroll.isScrolling = true;
-        emitter.emit("mostViewable", {
-          lerpedTimecode: 1 + scroll.target / innerHeight
-        });
+        emitter.emit("mostViewable", scrollTiming(scroll.target));
         scroll.wasntSnapping = true;
       } else {
         scroll.wasntSnapping = scroll.wasntSnapping == false ? next.element.snap != false : true;
@@ -16934,9 +16949,7 @@ window.emitter.addEventListener("tick", (e) => {
     if (Math.abs(scroll.current - scroll.target) < 0.01) {
       scroll.isScrolling = false;
     }
-    emitter.emit("currenTime", {
-      lerpedTimecode: 1 + scroll.current / innerHeight
-    });
+    emitter.emit("currenTime", scrollTiming(scroll.current));
     wrapper.scrollTo({ top: scroll.current, behavior: "instant" });
   }
 });
@@ -17047,12 +17060,9 @@ const reconcileScrollOnResize = () => {
       scroll.current = Math.max(0, newScrollPosition);
       scroll.target = Math.max(0, newScrollPosition);
       wrapper.scrollTo({ top: scroll.current, behavior: "instant" });
-      emitter.emit("currenTime", {
-        lerpedTimecode: 1 + scroll.current / newViewportHeight
-      });
-      emitter.emit("mostViewable", {
-        lerpedTimecode: 1 + scroll.current / newViewportHeight
-      });
+      const timing = scrollTiming(scroll.current, newViewportHeight);
+      emitter.emit("currenTime", timing);
+      emitter.emit("mostViewable", timing);
       scroll.isScrolling = false;
       scroll.velocity = 0;
     }
@@ -17068,12 +17078,10 @@ function dragTo(y) {
   scroll.snapping = false;
   scroll.target = Math.min(Math.max(y, 0), wrapper.scrollHeight - wrapper.clientHeight);
   scroll.isScrolling = true;
-  let timecode = 1 + scroll.target / innerHeight;
-  if (Math.round(timecode) != scroll.dragTimecode) {
-    scroll.dragTimecode = Math.round(timecode);
-    emitter.emit("mostViewable", {
-      lerpedTimecode: timecode
-    });
+  const timing = scrollTiming(scroll.target);
+  if (Math.round(timing.lerpedTimecode) != scroll.dragTimecode) {
+    scroll.dragTimecode = Math.round(timing.lerpedTimecode);
+    emitter.emit("mostViewable", timing);
   }
 }
 function dragEnd() {
@@ -17091,20 +17099,15 @@ function dragEnd() {
     scroll.wasntSnapping = false;
   }
   lastScroll = performance.now();
-  emitter.emit("mostViewable", {
-    lerpedTimecode: 1 + scroll.target / innerHeight
-  });
+  emitter.emit("mostViewable", scrollTiming(scroll.target));
 }
 function scrollToElement(e) {
   if (e) {
     scroll.target = scroll.current + e.getBoundingClientRect().top + (e.snapOffset || 0);
     scroll.target = Math.max(scroll.target, 0);
-    emitter.emit("currenTime", {
-      lerpedTimecode: 1 + scroll.target / innerHeight
-    });
-    emitter.emit("mostViewable", {
-      lerpedTimecode: 1 + scroll.target / innerHeight
-    });
+    const timing = scrollTiming(scroll.target);
+    emitter.emit("currenTime", { ...timing, scrollTimecode: 1 + scroll.current / innerHeight });
+    emitter.emit("mostViewable", timing);
   }
 }
 const lenis_client_4LxE3teLPytGU5rsn7QUsqpmbs5IWA12TrrawL01aN0 = /* @__PURE__ */ defineNuxtPlugin((nuxtApp) => {

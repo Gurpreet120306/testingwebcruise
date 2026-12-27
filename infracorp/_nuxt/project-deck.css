@@ -1,0 +1,261 @@
+.ic-fh-section.project-scroll-intro {
+  height: 52dvh;
+  min-height: 0;
+}
+
+.ic-fh-section.project-scroll-cards {
+  height: 210dvh;
+  min-height: 0;
+}
+
+.project-deck {
+  --circle: clamp(34px, 4.25vw, 54px);
+  --card: min(16vw, 194px, 36dvh);
+  --expanded-height: calc(var(--card) * 1.15);
+  --card-step: calc(var(--card) + clamp(10px, 1.6vw, 24px));
+  --circle-step: calc(var(--circle) + 2px);
+  --deck-travel: 14%;
+  --card-size: calc(var(--circle) + (var(--card) - var(--circle)) * var(--deck-progress));
+  --card-height: calc(var(--circle) + (var(--expanded-height) - var(--circle)) * var(--deck-progress));
+  position: fixed;
+  z-index: 3;
+  top: calc(38% + var(--deck-travel) * var(--deck-progress));
+  left: 50%;
+  width: 0;
+  height: 0;
+  opacity: var(--deck-opacity);
+  pointer-events: none;
+}
+
+.project-deck::before,
+.project-deck::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  transform: translate(-50%, -50%);
+}
+
+.project-deck::before {
+  width: min(94vw, 1120px);
+  height: 66dvh;
+  background:
+    radial-gradient(ellipse at 19% 42%, #12bda644, transparent 56%),
+    radial-gradient(ellipse at 80% 54%, #1688c846, transparent 58%),
+    radial-gradient(ellipse, #073847d9 0%, #082b40ba 39%, transparent 72%);
+  mask-image: radial-gradient(ellipse closest-side, #000 76%, transparent);
+  opacity: var(--deck-progress);
+}
+
+.project-deck::after {
+  top: calc(-1 * var(--deck-travel) * var(--deck-progress));
+  width: calc(var(--circle-step) * 6.2);
+  height: calc(var(--circle) * 2.8);
+  background: radial-gradient(ellipse closest-side, #0b3140 64%, transparent);
+  opacity: min(0.94, calc(var(--deck-progress) * 4));
+}
+
+.project-deck__card {
+  --accent: #65d5ff;
+  --tilt: calc(var(--slot) * 9deg);
+  --start-x: calc(var(--slot) * var(--circle-step));
+  --end-x: calc(var(--slot) * var(--card-step));
+  --end-y: 0px;
+  position: absolute;
+  left: calc(var(--start-x) + (var(--end-x) - var(--start-x)) * var(--deck-progress));
+  top: calc(var(--end-y) * var(--deck-progress));
+  width: var(--card-size);
+  height: var(--card-height);
+  border-radius: calc(50% - 38% * var(--deck-progress));
+  transform: translate(-50%, -50%);
+  text-decoration: none;
+  color: #f2f9ff;
+  perspective: 560px;
+}
+
+.project-deck--ready .project-deck__card {
+  pointer-events: auto;
+}
+
+.project-deck__face {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: calc(clamp(9px, 1.5vw, 20px) * var(--deck-progress));
+  border: 1px solid color-mix(in srgb, var(--accent) 54%, transparent);
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 48% 12%, color-mix(in srgb, var(--accent) calc(24% * var(--deck-progress)), transparent), transparent 68%),
+    linear-gradient(135deg, #0b3e555c, #09263395);
+  -webkit-backdrop-filter: blur(13px) saturate(155%);
+  backdrop-filter: blur(13px) saturate(155%);
+  box-shadow:
+    inset 0 2px 6px #d6ffff62,
+    inset 0 -8px 14px #00182773,
+    0 0 12px color-mix(in srgb, var(--accent) 36%, transparent);
+  transform: rotateY(calc(var(--tilt) * var(--deck-progress)));
+  transition: transform 380ms cubic-bezier(.2, .66, .25, 1), border-color 380ms ease, box-shadow 380ms ease;
+}
+
+/* The offset glass body and curved highlights give each face a raised bevel. */
+.project-deck__card::before,
+.project-deck__face::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  opacity: var(--card-content);
+}
+
+.project-deck__card::before {
+  inset: 2% -1% -2%;
+  border: 1px solid #96e8ff70;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #97f6f651, #10597b38 45%, #031b2e9a);
+  box-shadow: 0 8px 18px #021b2a70, inset 0 -2px 5px #84dbf18c;
+  transform: rotateY(calc(var(--tilt) * var(--deck-progress))) translateZ(-15px);
+  transition: transform 380ms cubic-bezier(.2, .66, .25, 1);
+}
+
+.project-deck__face::before {
+  inset: 4px;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 48% -18%, #ecffff91, transparent 57%),
+    linear-gradient(103deg, #c8ffff55, transparent 19%, transparent 78%, #a9eaff51);
+  box-shadow: inset 0 1px 2px #ecffff5e, inset 0 -1px 3px #a3e8ff49;
+}
+
+.project-deck__face > * {
+  position: relative;
+}
+
+.project-deck__art {
+  place-self: center;
+  width: 59%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 9px, var(--accent) 10px 11px, transparent 12px 16px);
+  mask-image: radial-gradient(circle, #000 62%, transparent 73%);
+  opacity: calc(0.72 * var(--card-content));
+  transition: transform 240ms ease, opacity 240ms ease;
+}
+
+.project-deck__card:nth-child(2) {
+  --accent: #8af0ee;
+}
+
+.project-deck__card:nth-child(2) .project-deck__art {
+  background: radial-gradient(circle, var(--accent) 1.4px, transparent 2.5px) 0 0 / 9px 9px;
+}
+
+.project-deck__card:nth-child(3) {
+  --accent: #a8ccff;
+}
+
+.project-deck__card:nth-child(3) .project-deck__art {
+  background: repeating-linear-gradient(135deg, transparent 0 6px, var(--accent) 7px 8px, transparent 9px 13px);
+}
+
+.project-deck__card:nth-child(4) {
+  --accent: #b3baff;
+}
+
+.project-deck__card:nth-child(4) .project-deck__art {
+  background: repeating-conic-gradient(from 10deg, var(--accent) 0deg 3deg, transparent 5deg 20deg);
+}
+
+.project-deck__card:nth-child(5) {
+  --accent: #78ddff;
+}
+
+.project-deck__card:nth-child(5) .project-deck__art {
+  background: repeating-linear-gradient(0deg, transparent 0 8px, var(--accent) 9px 10px, transparent 11px 16px);
+}
+
+.project-deck__label,
+.project-deck__arrow {
+  opacity: var(--card-content);
+}
+
+.project-deck__label {
+  font: 600 clamp(12px, 1.3vw, 18px) / 1.13 Eina01, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.project-deck__arrow {
+  position: absolute;
+  top: 11%;
+  right: 10%;
+  color: var(--accent);
+  font-size: clamp(13px, 1.4vw, 19px);
+  transition: transform 240ms ease;
+}
+
+.project-deck__card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-deck--ready .project-deck__card:is(:hover, :focus-visible) {
+    z-index: 1;
+  }
+
+  .project-deck--ready .project-deck__card:is(:hover, :focus-visible) .project-deck__face {
+    border-color: var(--accent);
+    box-shadow: inset 0 2px 8px #e4ffff94, 0 17px 32px #031c2d88, 0 0 22px color-mix(in srgb, var(--accent) 52%, transparent);
+    transform: translateY(-9px) rotateY(calc(var(--tilt) * .45)) translateZ(16px);
+  }
+
+  .project-deck--ready .project-deck__card:is(:hover, :focus-visible)::before {
+    transform: translateY(-6px) rotateY(calc(var(--tilt) * .45)) translateZ(-10px);
+  }
+
+  .project-deck--ready .project-deck__card:is(:hover, :focus-visible) .project-deck__art {
+    opacity: 1;
+    transform: scale(1.14) rotate(8deg);
+  }
+
+  .project-deck--ready .project-deck__card:is(:hover, :focus-visible) .project-deck__arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 760px) {
+  .project-deck {
+    --card: min(27vw, 142px, 31dvh);
+    --expanded-height: calc(var(--card) * 1.10);
+    --card-step: calc(var(--card) + 10px);
+    --deck-travel: 20%;
+    top: calc(33% + var(--deck-travel) * var(--deck-progress));
+  }
+
+  .project-deck__card {
+    --tilt: calc(var(--mobile-column) * 8deg);
+    --end-x: calc(var(--mobile-column) * var(--card-step));
+    --end-y: calc(var(--mobile-row) * (var(--expanded-height) + 10px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-deck {
+    --deck-progress: 0 !important;
+    --card-content: 0 !important;
+  }
+
+  .project-deck--ready {
+    --deck-progress: 1 !important;
+    --card-content: 1 !important;
+  }
+
+  .project-deck__face,
+  .project-deck__card::before,
+  .project-deck__art,
+  .project-deck__arrow {
+    transition: none;
+  }
+}

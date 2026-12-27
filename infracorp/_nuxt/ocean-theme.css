@@ -1,0 +1,73 @@
+:root {
+  --ocean-deep: #071e2c;
+  --ocean-blue: #0b3549;
+  --ocean-teal: #0c555a;
+  --ocean-glass-fill: linear-gradient(148deg, #b9ffff27, #2b91b22b 37%, #092d439e);
+  --ocean-glass-edge: #acf0ff55;
+  --ocean-glass-shadow: inset 0 1px 1px #e0ffff5e, inset 0 -8px 18px #0321324f, 0 12px 32px #02172455;
+}
+
+html:root,
+html body {
+  --bg: var(--ocean-deep);
+  background: radial-gradient(ellipse at 18% 14%, #0d62698c, transparent 59%),
+    radial-gradient(ellipse at 86% 45%, #12628b78, transparent 65%), var(--ocean-deep);
+}
+
+canvas[data-v-8f891b8b] {
+  filter: brightness(1.08) saturate(1.25) hue-rotate(-17deg);
+}
+
+div[data-v-8f891b8b]::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 14% 10%, #0d9c963d, transparent 65%),
+    radial-gradient(ellipse at 88% 54%, #137eaf48, transparent 67%),
+    linear-gradient(160deg, transparent 35%, #032d4361);
+}
+
+#home .ic-header-gradient[data-v-765fa2a4] {
+  background-image: linear-gradient(180deg, transparent, var(--ocean-deep));
+}
+
+#__nuxt .ic-loader-wrapper {
+  background: radial-gradient(ellipse at 44% 28%, var(--ocean-teal), var(--ocean-deep) 74%);
+}
+
+#__nuxt header nav::before {
+  background: linear-gradient(155deg, var(--ocean-blue), var(--ocean-deep));
+}
+
+#__nuxt .ic-subsection {
+  background-color: #061f2ca8;
+}
+
+#from-visions-to-lasting-value .ic-card-wrapper .ic-card-content[data-v-4764da02],
+#from-visions-to-lasting-value .ic-card-wrapper .ic-card-content[data-v-b243e1ae],
+#people .ic-card-wrapper .ic-card-content,
+#contacts .ic-card-wrapper .ic-card-content,
+#__nuxt .ic-manthica .ic-m-card,
+#__nuxt header nav .ic-nav-dropdown-menu {
+  background: var(--ocean-glass-fill);
+  border: 1px solid var(--ocean-glass-edge);
+  border-radius: 22px;
+  box-shadow: var(--ocean-glass-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
+
+#__nuxt header nav .ic-nav-dropdown-menu {
+  background: linear-gradient(148deg, #145668d9, #08283adb);
+}
+
+#people .ic-card-wrapper .ic-card-content img {
+  border-color: var(--ocean-glass-edge);
+}
+
+#__nuxt .ic_scroller .ic_thumb {
+  background-color: var(--ocean-deep);
+}
