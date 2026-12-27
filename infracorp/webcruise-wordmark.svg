@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="24" viewBox="0 0 200 24" role="img" aria-label="WebCruise">
+  <defs>
+    <linearGradient id="wordmark" x2="1" y2="0" gradientUnits="objectBoundingBox">
+      <stop stop-color="#66d5ff"/>
+      <stop offset=".52" stop-color="#fff"/>
+      <stop offset="1" stop-color="#e2f5ff"/>
+    </linearGradient>
+  </defs>
+  <text x="1" y="19" fill="url(#wordmark)" font-family="Arial, sans-serif" font-weight="700" font-size="21" letter-spacing="3.5">WEBCRUISE</text>
+</svg>
