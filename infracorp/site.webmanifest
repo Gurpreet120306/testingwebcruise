@@ -1,18 +1,12 @@
 {
-  "name": "Infracorp",
-  "short_name": "Infracorp",
+  "name": "WebCruise",
+  "short_name": "WebCruise",
+  "start_url": "/",
   "icons": [
     {
-      "src": "/web-app-manifest-192x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
-      "src": "/web-app-manifest-512x512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "src": "/webcruise-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "theme_color": "#101b23",

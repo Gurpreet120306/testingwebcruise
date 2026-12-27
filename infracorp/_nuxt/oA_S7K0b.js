@@ -1,5 +1,5 @@
 const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./DBkIwTM5.js","./CXJWNocq.js","./entry.DhZvoUUa.css","./DoChJKP1.js","./Render.CtPGPRwi.css","./DgMwaBu5.js","./9B9uxemH.js","./VTeJSu5T.js"])))=>i.map(i=>d[i]);
-import { _ as _export_sfc, d as defineAsyncComponent, e as resolveComponent, b as createElementBlock, o as openBlock, f as createVNode, w as withCtx, c as createBlock, P as PageRouteSymbol, g as createCommentVNode, h as __nuxt_component_0$3, i as howlerExports, j as __vitePreload, a as createBaseVNode, k as Transition, l as resolveDirective, m as withDirectives, n as normalizeClass, p as withModifiers, t as toDisplayString, q as normalizeStyle, u as ref, v as createTextVNode, x as publicAssetsURL, y as vModelText, R as ReCaptchaVuePluginExports, F as Fragment, r as renderList, z as unref, A as horizons } from "#entry";
+import { _ as _export_sfc, d as defineAsyncComponent, e as resolveComponent, b as createElementBlock, o as openBlock, f as createVNode, w as withCtx, c as createBlock, P as PageRouteSymbol, g as createCommentVNode, h as __nuxt_component_0$3, j as __vitePreload, a as createBaseVNode, k as Transition, l as resolveDirective, m as withDirectives, n as normalizeClass, p as withModifiers, t as toDisplayString, q as normalizeStyle, u as ref, v as createTextVNode, x as publicAssetsURL, y as vModelText, F as Fragment, r as renderList, z as unref, A as horizons } from "#entry";
 import { h as homeState } from "./VTeJSu5T.js";
 import { g as getReactivePropertyAsync } from "./DgMwaBu5.js";
 import { M as Motion } from "./_q0Xs_GV.js";
@@ -44,12 +44,6 @@ const _sfc_main$b = {
         if (!window.location.href.includes("?no-worker")) {
           window.timeref.value = e.lerpedTimecode;
         }
-      });
-      new howlerExports.Howl({
-        src: "/bg_infracorp.ogg",
-        volume: 0.3,
-        loop: true,
-        autoplay: true
       });
     }
   }
@@ -602,21 +596,6 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
   ]);
 }
 const __nuxt_component_7 = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["render", _sfc_render$3], ["__scopeId", "data-v-b243e1ae"]]);
-const _imports_0$1 = publicAssetsURL("/partners/FilippoGhirelli_pp.png");
-const _imports_1 = publicAssetsURL("/partners/ClaudioBracci2.png");
-const _imports_2 = publicAssetsURL("/partners/AndreaCatturelli.png");
-const _imports_3 = publicAssetsURL("/partners/GiacomoGhirelli.png");
-const _imports_4 = publicAssetsURL("/partners/FulvioMaccarone.png");
-const _imports_5 = publicAssetsURL("/partners/guidocoppola.png");
-const _imports_6 = publicAssetsURL("/partners/Andrea_Mazziotti.png");
-const _imports_7 = publicAssetsURL("/partners/AndreaBogni.png?v=2");
-const _imports_8 = publicAssetsURL("/partners/LeonardoZucol.png");
-const _imports_9 = publicAssetsURL("/partners/Matteo_De_Leo.png");
-publicAssetsURL("/partners/carminebassetti.png");
-publicAssetsURL("/partners/massimilianoladovaz.png");
-const _imports_12 = publicAssetsURL("/partners/GiovannaEsposito_pp.png");
-publicAssetsURL("/partners/GucluBatkin.png");
-const _imports_14 = publicAssetsURL("/partners/Giuseppe_Scarlata.png");
 const _sfc_main$3 = {
   mounted() {
     this.$el.snap = false;
@@ -627,138 +606,11 @@ const _hoisted_1$2 = { id: "people" };
 const _hoisted_2$2 = { class: "ic-fh-section" };
 const _hoisted_3$2 = { class: "ic-typ-h1" };
 const _hoisted_4$2 = { class: "ic-card-wrapper" };
-const _hoisted_5$2 = {
-  class: "ic-card",
-  ref: "people_1"
-};
-const _hoisted_6$2 = { class: "ic-card-content" };
-const _hoisted_7$2 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_8$2 = { class: "ic-typ-p" };
-const _hoisted_9$2 = ["innerHTML"];
-const _hoisted_10$2 = {
-  class: "ic-card",
-  ref: "people_5"
-};
-const _hoisted_11$1 = { class: "ic-card-content" };
-const _hoisted_12$1 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_13$1 = { class: "ic-typ-p" };
-const _hoisted_14$1 = ["innerHTML"];
-const _hoisted_15$1 = {
-  class: "ic-card",
-  ref: "people_3"
-};
-const _hoisted_16$1 = { class: "ic-card-content" };
-const _hoisted_17$1 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_18 = { class: "ic-typ-p" };
-const _hoisted_19 = ["innerHTML"];
-const _hoisted_20 = {
-  class: "ic-card",
-  ref: "people_2"
-};
-const _hoisted_21 = { class: "ic-card-content" };
-const _hoisted_22 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_23 = { class: "ic-typ-p" };
-const _hoisted_24 = ["innerHTML"];
-const _hoisted_25 = {
-  class: "ic-card",
-  ref: "people_5"
-};
-const _hoisted_26 = { class: "ic-card-content" };
-const _hoisted_27 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_28 = { class: "ic-typ-p" };
-const _hoisted_29 = ["innerHTML"];
-const _hoisted_30 = {
-  class: "ic-card",
-  ref: "people_4"
-};
-const _hoisted_31 = { class: "ic-card-content" };
-const _hoisted_32 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_33 = { class: "ic-typ-p" };
-const _hoisted_34 = ["innerHTML"];
-const _hoisted_35 = {
-  class: "ic-card",
-  ref: "people_5"
-};
-const _hoisted_36 = { class: "ic-card-content" };
-const _hoisted_37 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_38 = { class: "ic-typ-p" };
-const _hoisted_39 = ["innerHTML"];
-const _hoisted_40 = {
-  class: "ic-card",
-  ref: "people_5"
-};
-const _hoisted_41 = { class: "ic-card-content" };
-const _hoisted_42 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_43 = { class: "ic-typ-p" };
-const _hoisted_44 = ["innerHTML"];
-const _hoisted_45 = {
-  class: "ic-card",
-  ref: "people_5"
-};
-const _hoisted_46 = { class: "ic-card-content" };
-const _hoisted_47 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_48 = { class: "ic-typ-p" };
-const _hoisted_49 = ["innerHTML"];
-const _hoisted_50 = {
-  class: "ic-card",
-  ref: "people_5"
-};
-const _hoisted_51 = { class: "ic-card-content" };
-const _hoisted_52 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_53 = { class: "ic-typ-p" };
-const _hoisted_54 = ["innerHTML"];
-const _hoisted_65 = {
-  class: "ic-card",
-  ref: "people_5"
-};
-const _hoisted_66 = { class: "ic-card-content" };
-const _hoisted_67 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_68 = { class: "ic-typ-p" };
-const _hoisted_69 = ["innerHTML"];
-const _hoisted_75 = {
-  class: "ic-card",
-  ref: "people_5"
-};
-const _hoisted_76 = { class: "ic-card-content" };
-const _hoisted_77 = {
-  style: { "font-weight": "600 !important" },
-  class: "ic-typ-p--big"
-};
-const _hoisted_78 = { class: "ic-typ-p" };
-const _hoisted_79 = ["innerHTML"];
+const teamMembers = [
+  { name: "", role: "", bio: "" },
+  { name: "", role: "", bio: "" },
+  { name: "", role: "", bio: "" }
+];
 function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_Motion = Motion;
   return openBlock(), createElementBlock("div", _hoisted_1$2, [
@@ -774,196 +626,21 @@ function _sfc_render$2(_ctx, _cache, $props, $setup, $data, $options) {
         ]),
         _: 1
       }),
-      createBaseVNode("div", _hoisted_4$2, [
-        createBaseVNode("div", _hoisted_5$2, [
-          createBaseVNode("div", _hoisted_6$2, [
-            _cache[0] || (_cache[0] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_0$1
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_7$2, toDisplayString(_ctx.$t("homeCardsScroll.team.filippoGhirelli.name")), 1),
-            createBaseVNode("h3", _hoisted_8$2, toDisplayString(_ctx.$t("homeCardsScroll.team.filippoGhirelli.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.filippoGhirelli.bio")
-            }, null, 8, _hoisted_9$2)
+      createBaseVNode("div", _hoisted_4$2, teamMembers.map((member) =>
+        createBaseVNode("div", { class: "ic-card ic-team-placeholder" }, [
+          createBaseVNode("div", { class: "ic-card-content" }, [
+            ...(member.name ? [createBaseVNode("h3", { class: "ic-typ-p--big ic-team-name" }, member.name)] : []),
+            ...(member.role ? [createBaseVNode("h3", { class: "ic-typ-p" }, member.role)] : []),
+            ...(member.bio ? [createBaseVNode("p", { class: "ic-typ-p--small" }, member.bio)] : [])
           ])
-        ], 512),
-        createBaseVNode("div", _hoisted_10$2, [
-          createBaseVNode("div", _hoisted_11$1, [
-            _cache[1] || (_cache[1] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_1
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_12$1, toDisplayString(_ctx.$t("homeCardsScroll.team.claudioBracci.name")), 1),
-            createBaseVNode("h3", _hoisted_13$1, toDisplayString(_ctx.$t("homeCardsScroll.team.claudioBracci.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.claudioBracci.bio")
-            }, null, 8, _hoisted_14$1)
-          ])
-        ], 512),
-        createBaseVNode("div", _hoisted_15$1, [
-          createBaseVNode("div", _hoisted_16$1, [
-            _cache[2] || (_cache[2] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_2
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_17$1, toDisplayString(_ctx.$t("homeCardsScroll.team.andreaCaturelli.name")), 1),
-            createBaseVNode("h3", _hoisted_18, toDisplayString(_ctx.$t("homeCardsScroll.team.andreaCaturelli.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.andreaCaturelli.bio")
-            }, null, 8, _hoisted_19)
-          ])
-        ], 512),
-        createBaseVNode("div", _hoisted_20, [
-          createBaseVNode("div", _hoisted_21, [
-            _cache[3] || (_cache[3] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_3
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_22, toDisplayString(_ctx.$t("homeCardsScroll.team.giacomoGhirelli.name")), 1),
-            createBaseVNode("h3", _hoisted_23, toDisplayString(_ctx.$t("homeCardsScroll.team.giacomoGhirelli.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.giacomoGhirelli.bio")
-            }, null, 8, _hoisted_24)
-          ])
-        ], 512),
-        createBaseVNode("div", _hoisted_25, [
-          createBaseVNode("div", _hoisted_26, [
-            _cache[4] || (_cache[4] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_4
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_27, toDisplayString(_ctx.$t("homeCardsScroll.team.fulvioMaccarone.name")), 1),
-            createBaseVNode("h3", _hoisted_28, toDisplayString(_ctx.$t("homeCardsScroll.team.fulvioMaccarone.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.fulvioMaccarone.bio")
-            }, null, 8, _hoisted_29)
-          ])
-        ], 512),
-        createBaseVNode("div", _hoisted_30, [
-          createBaseVNode("div", _hoisted_31, [
-            _cache[5] || (_cache[5] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_5
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_32, toDisplayString(_ctx.$t("homeCardsScroll.team.guidoCoppola.name")), 1),
-            createBaseVNode("h3", _hoisted_33, toDisplayString(_ctx.$t("homeCardsScroll.team.guidoCoppola.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.guidoCoppola.bio")
-            }, null, 8, _hoisted_34)
-          ])
-        ], 512),
-        createBaseVNode("div", _hoisted_35, [
-          createBaseVNode("div", _hoisted_36, [
-            _cache[6] || (_cache[6] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_6
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_37, toDisplayString(_ctx.$t("homeCardsScroll.team.andreaMazziotti.name")), 1),
-            createBaseVNode("h3", _hoisted_38, toDisplayString(_ctx.$t("homeCardsScroll.team.andreaMazziotti.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.andreaMazziotti.bio")
-            }, null, 8, _hoisted_39)
-          ])
-        ], 512),
-        createBaseVNode("div", _hoisted_40, [
-          createBaseVNode("div", _hoisted_41, [
-            _cache[7] || (_cache[7] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_7
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_42, toDisplayString(_ctx.$t("homeCardsScroll.team.andreaBogni.name")), 1),
-            createBaseVNode("h3", _hoisted_43, toDisplayString(_ctx.$t("homeCardsScroll.team.andreaBogni.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.andreaBogni.bio")
-            }, null, 8, _hoisted_44)
-          ])
-        ], 512),
-        createBaseVNode("div", _hoisted_45, [
-          createBaseVNode("div", _hoisted_46, [
-            _cache[8] || (_cache[8] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_8
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_47, toDisplayString(_ctx.$t("homeCardsScroll.team.leonardoZucol.name")), 1),
-            createBaseVNode("h3", _hoisted_48, toDisplayString(_ctx.$t("homeCardsScroll.team.leonardoZucol.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.leonardoZucol.bio")
-            }, null, 8, _hoisted_49)
-          ])
-        ], 512),
-        createBaseVNode("div", _hoisted_50, [
-          createBaseVNode("div", _hoisted_51, [
-            _cache[9] || (_cache[9] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_9
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_52, toDisplayString(_ctx.$t("homeCardsScroll.team.matteoDeLeo.name")), 1),
-            createBaseVNode("h3", _hoisted_53, toDisplayString(_ctx.$t("homeCardsScroll.team.matteoDeLeo.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.matteoDeLeo.bio")
-            }, null, 8, _hoisted_54)
-          ])
-        ], 512),
-        createCommentVNode("", true),
-        createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_65, [
-          createBaseVNode("div", _hoisted_66, [
-            _cache[12] || (_cache[12] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_12
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_67, toDisplayString(_ctx.$t("homeCardsScroll.team.giovannaDEsposito.name")), 1),
-            createBaseVNode("h3", _hoisted_68, toDisplayString(_ctx.$t("homeCardsScroll.team.giovannaDEsposito.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.giovannaDEsposito.bio")
-            }, null, 8, _hoisted_69)
-          ])
-        ], 512),
-        createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_75, [
-          createBaseVNode("div", _hoisted_76, [
-            _cache[14] || (_cache[14] = createBaseVNode("img", {
-              loading: "lazy",
-              src: _imports_14
-            }, null, -1)),
-            createBaseVNode("h3", _hoisted_77, toDisplayString(_ctx.$t("homeCardsScroll.team.giuseppeScarlata.name")), 1),
-            createBaseVNode("h3", _hoisted_78, toDisplayString(_ctx.$t("homeCardsScroll.team.giuseppeScarlata.role")), 1),
-            createBaseVNode("p", {
-              class: "ic-typ-p--small",
-              innerHTML: _ctx.$t("homeCardsScroll.team.giuseppeScarlata.bio")
-            }, null, 8, _hoisted_79)
-          ])
-        ], 512)
-      ])
+        ])
+      ))
     ])
   ]);
 }
 const __nuxt_component_8 = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render$2], ["__scopeId", "data-v-e8a3d4b1"]]);
 const _sfc_main$2 = {
   emits: ["close"],
-  setup() {
-    const { executeRecaptcha, recaptchaLoaded } = ReCaptchaVuePluginExports.useReCaptcha();
-    const recaptcha = async () => {
-      await recaptchaLoaded();
-      const token = await executeRecaptcha("contactform");
-      return token;
-    };
-    return {
-      recaptcha
-    };
-  },
   props: ["mobileMode"],
   data() {
     return {
@@ -976,20 +653,7 @@ const _sfc_main$2 = {
     };
   },
   methods: {
-    async sendForm() {
-      this.sending = true;
-      let token = await this.recaptcha();
-      await fetch("/api/contact", {
-        method: "POST",
-        body: JSON.stringify({
-          firstName: this.firstName,
-          lastName: this.lastName,
-          message: this.message,
-          email: this.email,
-          recaptchaToken: token
-        })
-      });
-      this.sending = false;
+    sendForm() {
       this.formsubmitted = true;
     }
   },
@@ -1123,7 +787,6 @@ function _sfc_render$1(_ctx, _cache, $props, $setup, $data, $options) {
   ]);
 }
 const __nuxt_component_0 = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["render", _sfc_render$1], ["__scopeId", "data-v-9d89c48d"]]);
-const _imports_0 = publicAssetsURL("/stars.mp4");
 const _sfc_main$1 = {
   data() {
     return {
@@ -1153,22 +816,6 @@ const _hoisted_2 = { class: "ic-typ-h1" };
 const _hoisted_3 = ["innerHTML"];
 const _hoisted_4 = { class: "row" };
 const _hoisted_5 = ["innerHTML"];
-const _hoisted_6 = {
-  target: "_blank",
-  href: "https://www.linkedin.com/company/infracorp-s-p-a/",
-  class: "ic-btn no-outline"
-};
-const _hoisted_7 = { class: "ic-f-col" };
-const _hoisted_8 = ["href"];
-const _hoisted_9 = ["href"];
-const _hoisted_10 = {
-  key: 0,
-  playsinline: "true",
-  muted: "",
-  loop: "",
-  autoplay: "",
-  src: _imports_0
-};
 function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_contact_form = __nuxt_component_0;
   const _directive_animate = resolveDirective("animate");
@@ -1202,20 +849,7 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
         createBaseVNode("p", {
           class: "ic-typ-p",
           innerHTML: _ctx.$t("homeLBTFT.footer.copyright")
-        }, null, 8, _hoisted_5),
-        createBaseVNode("a", _hoisted_6, toDisplayString(_ctx.$t("homeLBTFT.footer.linkedin")), 1),
-        createBaseVNode("div", _hoisted_7, [
-          createBaseVNode("a", {
-            target: "_blank",
-            href: _ctx.$site.iubenda.privacyPolicy,
-            class: "ic-btn no-outline"
-          }, toDisplayString(_ctx.$t("homeLBTFT.footer.privacyPolicy")), 9, _hoisted_8),
-          createBaseVNode("a", {
-            target: "_blank",
-            href: _ctx.$site.iubenda.cookiePolicy,
-            class: "ic-btn no-outline"
-          }, toDisplayString(_ctx.$t("homeLBTFT.footer.cookiePolicy")), 9, _hoisted_9)
-        ])
+        }, null, 8, _hoisted_5)
       ])
     ], 4),
     createVNode(Transition, null, {
@@ -1241,12 +875,6 @@ function _sfc_render(_ctx, _cache, $props, $setup, $data, $options) {
             })
           ])
         ], 32)) : createCommentVNode("", true)
-      ]),
-      _: 1
-    }),
-    createVNode(Transition, null, {
-      default: withCtx(() => [
-        $data.ss ? (openBlock(), createElementBlock("video", _hoisted_10)) : createCommentVNode("", true)
       ]),
       _: 1
     })

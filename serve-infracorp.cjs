@@ -28,5 +28,5 @@ http.createServer(async (request, response) => {
     response.writeHead(404).end('Not found');
   }
 }).listen(4173, '127.0.0.1', () => {
-  console.log('Infracorp frontend preview at http://127.0.0.1:4173/');
+  console.log('WebCruise frontend preview at http://127.0.0.1:4173/');
 });

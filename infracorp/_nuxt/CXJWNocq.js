@@ -15215,36 +15215,6 @@ const _routes = [
     name: "index",
     path: "/",
     component: () => __vitePreload(() => import("./oA_S7K0b.js"), true ? __vite__mapDeps([0,1,2,3,4,5,6]) : void 0, import.meta.url)
-  },
-  {
-    name: "mantle",
-    path: "/mantle",
-    component: () => __vitePreload(() => import("./LGpO7Si_.js"), true ? __vite__mapDeps([7,8,9,10,3,11,4,5,12,13,14,15]) : void 0, import.meta.url)
-  },
-  {
-    name: "adiabat",
-    path: "/adiabat",
-    component: () => __vitePreload(() => import("./BPcXa4Vz.js"), true ? __vite__mapDeps([16,8,9,10,3,11,4,5,12,13,14,17]) : void 0, import.meta.url)
-  },
-  {
-    name: "riviera",
-    path: "/riviera",
-    component: () => __vitePreload(() => import("./BrCZFpHp.js"), true ? __vite__mapDeps([18,8,9,10,3,11,4,5,12,13,14,19]) : void 0, import.meta.url)
-  },
-  {
-    name: "spaceit",
-    path: "/spaceit",
-    component: () => __vitePreload(() => import("./CRxwjneu.js"), true ? __vite__mapDeps([20,8,9,4,5,12,13,14,21]) : void 0, import.meta.url)
-  },
-  {
-    name: "manthica",
-    path: "/manthica",
-    component: () => __vitePreload(() => import("./ena4gJD5.js"), true ? __vite__mapDeps([22,10,3,11,23,24,4,5,12,13,14,25]) : void 0, import.meta.url)
-  },
-  {
-    name: "startup-innovativa",
-    path: "/startup-innovativa",
-    component: () => __vitePreload(() => import("./BsTYT5h1.js"), true ? __vite__mapDeps([26,23,24,4,5,14,27]) : void 0, import.meta.url)
   }
 ];
 const _wrapInTransition = (props, children) => {
@@ -15328,50 +15298,12 @@ function _calculatePosition(to, from, savedPosition, defaultHashScrollBehaviour)
     top: 0
   };
 }
-const sites = {
-  infracorp: {
-    id: "infracorp",
-    origin: "https://infracorp.global",
-    iubenda: {
-      widget: "https://embeds.iubenda.com/widgets/2fe1378f-60a8-4135-a5aa-ca1fe6204adf.js",
-      privacyPolicy: "https://www.iubenda.com/privacy-policy/59160201",
-      cookiePolicy: "https://www.iubenda.com/privacy-policy/59160201/cookie-policy"
-    }
-  },
-  manthica: {
-    id: "manthica",
-    origin: "https://manthica.com",
-    // its homepage where both sites share a host
-    home: "/manthica",
-    // pages living on this site besides the homepage: asked to the other site, they redirect here
-    pages: ["/startup-innovativa"],
-    iubenda: {
-      widget: "https://embeds.iubenda.com/widgets/a41881e6-cb89-4f7d-81ca-72682a9d4515.js",
-      privacyPolicy: "https://www.iubenda.com/privacy-policy/89600997",
-      cookiePolicy: "https://www.iubenda.com/privacy-policy/89600997/cookie-policy"
-    }
-  }
-};
-const SIMULATOR_COOKIE = "simulated-site";
-function siteOf(hostname, path, simulated) {
-  if (/(^|\.)manthica\.com$/.test(hostname)) {
-    return { ...sites.manthica, preview: false };
-  }
-  if (/(^|\.)infracorp\.global$/.test(hostname)) {
-    return { ...sites.infracorp, preview: false };
-  }
-  path = path.replace(/\/+$/, "") || "/";
-  let manthica2 = path == sites.manthica.home || sites.manthica.pages.includes(path);
-  return { ...manthica2 ? sites.manthica : sites.infracorp, preview: true };
+const sites = { webcruise: { id: "webcruise", preview: true } };
+function siteOf() {
+  return sites.webcruise;
 }
 function siteUrl(site, to, path = "/") {
-  if (site.preview) {
-    return to == "manthica" && path == "/" ? sites.manthica.home : path;
-  }
-  if (site.id == to) {
-    return path;
-  }
-  return sites[to].origin + path;
+  return path;
 }
 function useRequestURL(opts) {
   return new URL(globalThis.location.href);
@@ -15841,18 +15773,9 @@ function cookieRef(value, delay, shouldWatch) {
   });
 }
 function useSite() {
-  let url = useRequestURL();
-  return siteOf(url.hostname, url.pathname, useCookie(SIMULATOR_COOKIE).value);
+  return siteOf();
 }
-const routerOptions1 = {
-  routes: (routes) => {
-    let site = useSite();
-    if (site.id != "manthica" || site.preview) {
-      return routes;
-    }
-    return routes.filter((route) => route.name != "index").map((route) => route.name == "manthica" ? { ...route, path: "/" } : route);
-  }
-};
+const routerOptions1 = {};
 const configRouterOptions = {
   hashMode: false,
   scrollBehaviorType: "auto"
@@ -16325,17 +16248,10 @@ const homeMantle = {"title":"Integrations & Automation.","description":"Connect 
 const homeRiviera = {"title":"Launch & Ongoing Support.","description":"Get help with domains, hosting, and deployment, plus ongoing support for updates, search visibility, performance, and security.","button":"Discover More"};
 const homeFVTV = {"title":"From first idea to launch.","description":"We agree on what your site needs to do, show you how it’s taking shape, and test it before it goes live.<br>You’ll have clear points to review the work and give feedback.","define":{"title":"Discover & Plan.","description":"We discuss your goals, audience, and requirements, then agree on the scope and timeline."},"develop":{"title":"Design.","description":"We map the pages and key user journeys, then create responsive designs for your review."},"derisk":{"title":"Build & Test.","description":"We build the site and test key pages and features across screen sizes, with attention to accessibility and performance."},"deliver":{"title":"Launch & Support.","description":"We deploy the site, check it after launch, and agree on any ongoing updates or support you need."}};
 const homeHeroes = {"title":"Who we build<br>for.","description":"We work with businesses, founders, and teams that need a new website, a better online store, or a tool that makes their work easier.","governments":{"title":"Service Businesses.","description":"Help customers understand what you offer, find answers, and get in touch."},"investors":{"title":"Founders & Creators.","description":"Give a new idea, product, or portfolio a clear home online."},"localCommunities":{"title":"Retail & Operations Teams.","description":"Make it easier to sell online, update content, or manage work across the tools you use."}};
-const homeCardsScroll = {"title":"Meet WebCruise.","team":{"filippoGhirelli":{"name":"Filippo Ghirelli","role":"Founder and Executive Chairman","bio":"Exponential thinker, entrepreneur and seasoned CEO with extensive experience in energy, infrastructure and industrial ventures.<br><br>Founder of Genera Group and Infracorp, and Chairman of Sophrance Global®.<br><br>A Harvard Business School alumnus with unparalleled visionary and geostrategic approach."},"andreaCaturelli":{"name":"Andrea Caturelli","role":"General Manager and Board Member","bio":"Experienced executive specializing in investment management, governance, and strategic turnarounds.<br><br>CEO of Sophrance Global, and former Group General Counsel at Genera Group.<br>Holds Executive and International MBA."},"giacomoGhirelli":{"name":"Giacomo Ghirelli ","role":"Head of Asset Management and Board Member","bio":"Seasoned executive with deep expertise in asset and fund management.<br><br>Formerly at DEA Capital, The Carlyle Group, BNP Paribas Real Estate, and Investire SGR.<br><br> He is also currently Executive Chairman of Riviera Airport S.p.A. reaching relevant results in the complete turnaround of the aviation facility."},"guidoCoppola":{"name":"Guido Coppola","role":"General Counsel","bio":"Corporate lawyer with expertise in governance, M&A, and legal affairs.<br><br> He has been Head of Legal and Corporate Affairs at Tiberiade Holding S.p.A., overseeing major industrial and real estate groups.<br><br> Holds an Executive MBA from LUMSA and has been advising key institutional projects."},"andreaMazziotti":{"name":"Andrea Mazziotti","role":"AI Technical Officer","bio":"Technology professional with extensive experience in infrastructure, innovation and digital transformation.<br><br> Always focused on technology and AI, he designs and implements innovative solutions that connect business processes, people and technology.<br><br> Experienced in project management, technological innovation and digital transformation."},"andreaBogni":{"name":"Andrea Bogni","role":"Business Development Specialist","bio":"Expert in business development on innovation frontiers and marketing management with international experience across Europe and the U.S.<br><br> Connects global leaders through entrepreneurial initiatives being President of the Young Division of the Monaco Ambassadors Club."},"leonardoZucol":{"name":"Leonardo Zucol","role":"Finance Structuring Manager","bio":"Finance professional specialized in private equity, direct investments, and infrastructure.<br><br> Focuses on financial structuring and complex project development across Switzerland, Italy, and Monaco.<br><br> Holds an MSc in Finance from the International University of Monaco."},"matteoDeLeo":{"name":"Matteo De Leo","role":"Lead Data Scientist","bio":"AI Engineer with 10+ years of experience building data-driven solutions and intelligent systems.<br><br> Specialized in Generative AI, LLMs and Agentic AI architectures, designing scalable systems that turn complex data and workflows into operational solutions.<br><br> Experienced in bridging AI engineering, software architecture and business requirements to deliver production-ready AI applications."},"alessandroBergui":{"name":"Alessandro Bergui","role":"Head of Hypercenters® and Decentralized AI","bio":"Executive with over 20 years in engineering, energy systems, and industrial operations with a deep expertise in development of hyperscale datacenters with multiprotocol approach.<br><br> He has promoted and realized over 30 datacenter programs in Europe."},"giovannaDEsposito":{"name":"Giovanna D'Esposito","role":"Advisory Board Member","bio":"Senior executive with global experience in managing tech platforms under complex regulatory contexts.<br><br> Former General Manager at Uber Southern Europe and Managing Director in online gaming.<br><br> Expert in digital transformation, P&L management, and international growth."},"gucluBatkin":{"name":"Guclu Batkin ","role":"Advisory Board Member","bio":"Executive with extensive experience in aviation and hospitality at TAV Operation Services and TAV Airports Holding.<br><br> Skilled in business development, operations, and strategic leadership.<br><br> Holds a BS from the University of Maryland and completed Harvard's Advanced Management Program."},"carmineBassetti":{"name":"Carmine Bassetti","role":"Head of Transportation & Infra-Services","bio":"Aviation executive with over 27 years in airport development, restructuring, and asset management.<br><br>Former CEO of Marche Airport and senior leader at Asiatique Advisory, Garda Airport System, and GMR International.<br><br> Civil engineer from the University of Rome with extensive international experience across major aviation projects."},"giuseppeScarlata":{"name":"Giuseppe Scarlata","role":"Head of Transportation & Infra-Services Operations","bio":"Aviation professional with over 25 years of experience in airport operations and management.<br><br>Oversees airport operations and compliance across Infracorp’s airports projects.<br><br> Currently Head of Operations and Post Holder at Riviera Airport S.p.A."},"fulvioMaccarone":{"name":"Fulvio Maccarone","role":"Chief Investment Officer","bio":"Asset Management Executive, CIO and Board Member with global investment expertise across private equity, venture capital and impact funds.<br><br> He has led and managed extremely relevant investments in many sectors and has strong international track record across Europe, the US, Asia and LatAm."},"massimilianoLadovaz":{"name":"Massimiliano Ladovaz","role":"Head of Space Exploration and Systems","bio":"Aerospace Executive with over 25 years of global leadership in technology, operations and innovation.<br> He leads the development of next-generation LEO technologies that are redefining global broadband connectivity. <br><br>Served as COO of Eutelsat Group and CTO of OneWeb, managing multi-billion-dollar satellite programs and international engineering teams.<br><br> Recognized for his expertise in strategy, innovation, organizational design and stakeholder management, Massimiliano also held senior roles at Inmarsat, SES and the European Space Agency."},"claudioBracci":{"name":"Claudio Bracci","role":"Chief Executive Officer","bio":"Manager with long experience leading successful teams in multinational companies.<br><br>Always committed to ICT business development, he designs integrated strategies for the repositioning and implementation of new business models.<br><br>Alumnus of La Sapienza, LUISS, Bocconi and ELIS"}}};
+const homeCardsScroll = {"title":"Meet WebCruise."};
 const homeNews = { "title": "News & Insights" };
 const homeLBTFT = {"title":"Let’s talk about your project.","description":"Tell us what you’re building, who it’s for, and when you’d like to launch.<br>We’ll discuss the scope and put together a proposal based on what you need.","button":"Start a project.","footer":{"copyright":"© 2026 WebCruise. All rights reserved.<br>Web design, development, and ongoing support.","linkedin":"Join us on LinkedIn","privacyPolicy":"Privacy Policy","cookiePolicy":"Cookie Policy"}};
-const contactForm = { "title": "Better Together", "description": "Reach out to Infracorp to explore strategtic opportunities and create lasting impact together.", "emailPlaceholder": "Email", "firstNamePlaceholder": "First Name", "lastNamePlaceholder": "Last Name", "messagePlaceholder": "Message", "submitButton": "Send Message", "confirmationTitle": "Message Sent", "confirmationMessage": "Thanks for reaching out.", "closeButton": "Close" };
-const infracore = { "title": "The InfraCore", "description": "Infracorp’s decentralized-applied-AI operating system purpose-built for infrastructure development.<br>Our AI operating system has 7 layers, each contributing to the strategic success of our projects.<br>InfraCore’s outputs provide to our analysts a valuable sensitivity approach to provide the best infrastructure KPIs." };
-const manthica = { "hero": { "description": "Manthica is Infracorp’s artificial intelligence lab, developing solutions <br>for governments, infrastructure and enterprises through an independent <br>orchestration platform that combines strategic decision support, <br>data sovereignty and human oversight.", "button": "Discover OneContext" }, "statement": { "muted": "A single workspace,<br>where ", "highlight": "raw data becomes the map." }, "oneContext": { "title": "OneContext", "description": "OneContext is the operating environment common to every Manthica product platform. The workspace applies to any process, from due diligence to the daily operation of an asset. The data remains the property of the client, with no lock-in constraints." }, "platforms": { "title": "The Platforms", "infraCore": { "label": "Systemic infrastructure", "title": "InfraCore", "description": "AI orchestration for systemic infrastructure, from market analysis to operations, under full data sovereignty.", "button": "Discover InfraCore" }, "oneGovernment": { "label": "Governments and public bodies", "title": "OneGovernment", "description": "AI decision and execution for governments, from first signal to measured outcome, under full sovereignty and human authority.", "button": "Discover OneGovernment" }, "oneCorporate": { "label": "Enterprises", "title": "OneCorporate", "description": "AI orchestration from the boardroom to the single process. Every bottleneck identified becomes measurable efficiency." }, "base": { "title": "OneContext", "description": "The shared workspace of Manthica" } }, "infraCore": { "title": "InfraCore", "description": "An independent AI orchestration platform for systemic infrastructure. Planning and managing infrastructure projects and portfolios under the highest standards of data sovereignty. Four qualities define it.", "qualities": [{ "title": "Independence", "description": "Independent by design: no vendor lock-in, no inherited stack, no stake in the assets it evaluates." }, { "title": "Sovereignty", "description": "Obfuscated and secured." }, { "title": "Verification", "description": "Two agents, one gate." }, { "title": "Monetization", "description": "Insured & tokenized." }] }, "missions": { "title": "One Platform, Two Missions", "description": "Two infrastructure missions. Choose yours.", "developBuild": { "label": "New projects", "title": "Develop & Build", "description": "End to end, one thread: market analysis, risk assessment, site identification, due diligence, contracts, engineering, funding, construction and commissioning, orchestrated in OneContext through the digital twin TwinCore. Transactional and operational costs drop; sustainable revenues follow." }, "managePortfolios": { "label": "Existing assets", "title": "Manage Portfolios", "description": "Monitoring, optimising and enhancing existing assets: efficiencies, process management, and support for strategic decisions through the behavioral AI engine, with the final user at the centre." } }, "principles": { "title": "Six Non-Negotiable<br>Principles", "items": [{ "title": "Data sovereignty", "description": "You choose where the AI is allowed to work." }, { "title": "Human expert in the loop", "description": "Powerful, but never off the leash. Powered by H.Core." }, { "title": "Data quality & privacy", "description": "Your data stays yours." }, { "title": "Verifiability", "description": "One AI proposes, a second challenges it before any human sees it. Powered by ExeCore and VerifiCore." }, { "title": "Digital model & twin", "description": "Test the future before you commit to it. Powered by TwinCore." }, { "title": "OneContext", "description": "A single workspace, where raw data becomes the map." }] }, "oneGovernment": { "title": "OneGovernment", "description": "OneGovernment is the intelligence and operating layer for governments. It connects sovereign data, <br>law, citizens and public finance, so every leader and officer decides with the full picture <br>and every decision becomes coordinated action." }, "oneCitizen": { "title": "OneCitizen", "description": "One relationship between each citizen and the State. Identity, entitlements and active cases come together on demand, and eligible citizens activate the benefits they are entitled to in one click or with assisted support." }, "behavioralAI": { "title": "Behavioral AI", "description": "Public services that learn from the people who use them. Behavioral AI removes friction, surfaces unclaimed rights and explains every personalised interaction in plain language." }, "stateDigitalTwin": { "title": "State Digital Twin", "description": "A living model of the country, from public finance to infrastructure and territory. Every policy is tested against a baseline before it reaches citizens, with impact and uncertainty in plain sight. Powered by TwinCore." }, "humanExpert": { "title": "Human Expert in the Loop", "description": "Human judgement at every decisive step. Experts challenge assumptions and record dissent, authorised leaders sign every decision that matters, and oversight grows as the stakes rise. Powered by H.Core." }, "sovereign": { "title": "Sovereign by<br>Architecture", "description": "OneGovernment runs on Manthica, inside the perimeter each State defines, on Adiabat sovereign compute <br>on national soil. Built for strategic planning, public spending, regulation, permitting, <br>healthcare, defence and emergency response." }, "footer": { "copyright": "© 2026 Manthica Technologies S.r.l.<br>Via Alberto Caroncini 45, 00197 Roma", "startup": "Startup innovativa" } };
-const adiabat = { "hero": { "title": "Adiabat", "description": "Adiabat designs, builds and operates sovereign compute for States: hundreds to thousands of edge data centres <br>on national soil, each running the Core Agent Model (CAM) of Manthica, orchestrated as a single computer and anchored <br>on core campuses. One engineering principle governs every design: the workload defines the building." }, "statement": { "muted": "Sovereign AI is decided at the point where a model meets ", "highlight": "classified or regulated data." }, "designs": { "title": "Three reference designs", "description": "One programme, three buildings shaped by their workloads.", "items": [{ "title": "Distributed edge network", "figure": "1 kW – 10 MW", "caption": "per site · hundreds to thousands of sites", "description": "CAM inference, fine-tuning and batch workloads across edge data centres orchestrated as one computer." }, { "title": "Classified layer campus", "figure": "180 MW IT", "caption": "Tier IV for classified halls", "description": "Defence and national security workloads on four physically separated classification layers." }, { "title": "Sovereign cell campus", "figure": "100 MW IT", "caption": "in 5 MW modules · Tier IV", "description": "Capacity offered to client States under treaty-grade inviolability, one cell per client." }] }, "network": { "title": "The national network", "description": "A national network operated as one computer.", "tiers": { "core": { "title": "Core campus", "figure": "25 – 200 MW", "description": "The national backbone: training, the heaviest workloads and the operations centre that governs the whole network." }, "regional": { "title": "Regional edge data centre", "figure": "1 – 10 MW", "description": "Pools the regional network and keeps each territory’s data and workloads within its own perimeter." }, "edge": { "title": "Edge micro data centre", "figure": "1 kW – 1 MW", "description": "Brings AI to the point of decision: hospitals, ports, airports, substations and border posts, wherever critical data is generated." } } } };
-const spaceit = { "hero": { "title": "Built for orbit.<br>Connected to Earth.", "description": "Space IT is pioneering the next frontier of orbital digital infrastructure, bringing together orbital data centres,<br>advanced space modules and satellite manufacturing facilities to extend the digital economy beyond Earth." } };
-const mantle = { "hero": { "title": "Mantle", "description": "Mantle is shaping the future of energy, advancing strategic projects across waste-to-energy and nuclear<br>to strengthen energy security, diversify supply and build resilient infrastructure that powers industrial growth." }, "statement": { "muted": "Energy independence is ", "highlight": "the<br>foundation of industrial growth." }, "nuclear": { "title": "Nuclear", "description": "A reliable energy foundation for industry and the digital economy. Mantle pairs advanced nuclear technologies with specialist partners and connects future generation capacity to data centers and industrial hubs: continuous power, industrial decarbonization, energy independence." }, "waste": { "title": "Waste to<br>Energy", "description": "Residual waste turned into dependable power and heat. Mantle places proven thermal conversion close to where energy is needed, connected to local networks and industrial demand. Less landfill, more materials recovered, and a supply that does not depend on the weather: after prevention, reuse and recycling, waste-to-energy closes the circle.", "steps": { "prevention": "Prevention", "reuse": "Reuse", "recycling": "Recycling", "energy": "Waste-to-energy" } } };
-const riviera = { "hero": { "title": "Riviera", "description": "Riviera develops, builds and manages strategic airport assets across Europe’s key regional markets, focused on private aviation, mid-to-high-end commercial terminals, logistics and MRO." }, "statement": { "muted": "Regional airports are<br>", "highlight": "Europe’s strategic gateways." }, "features": { "privateAviation": { "title": "Private Aviation", "description": "Private aviation gateways combining high-end terminals, premium services, hangars and apron capacity, forming a connected European network with direct access to the continent’s most compelling destinations." }, "logistics": { "title": "Logistics", "description": "Integrating cargo terminals, warehousing and feeder logistics into regional airports to connect local industry with European and international supply chains." }, "dismantling": { "title": "Aircraft Dismantling", "description": "Aircraft dismantling facilities for component recovery and material processing, building a circular aerospace value chain at selected airport sites." }, "mro": { "title": "Maintenance, Repair and Overhaul (MRO)", "description": "Maintenance, Repair and Overhaul (MRO) hubs with specialised hangars, workshops and technical operators to anchor aerospace activity around regional airports." }, "routes": { "title": "Premium Commercial Routes", "description": "Premium commercial terminals and selected regional routes with turboprop airplanes to connect strategic business centres and tourism destinations through efficient airport infrastructure." } } };
-const startupInnovativa = /* @__PURE__ */ JSON.parse(`{"title":"Startup innovativa","description":"Manthica Technologies S.r.l. · Informazioni pubblicate ai sensi dell’art. 25, commi 11 e 12, del decreto-legge 18 ottobre 2012, n. 179, convertito con modificazioni dalla legge 17 dicembre 2012, n. 221.","registry":"Codice fiscale e numero di iscrizione al Registro delle Imprese: 18770421008 · Numero REA: RM-1805285<br>PEC: manthicatechnologies@legalmail.it","items":[{"title":"Data e luogo di costituzione, nome e indirizzo del notaio","content":"<p>Costituita con atto costitutivo del 2 novembre 2026, Rep. 7822, del Notaio Mariangela Pasquini in Roma.</p>"},{"title":"Sede principale ed eventuali sedi periferiche","content":"<p>Sede legale e principale: Via Alberto Caroncini 45, 00197 Roma.</p><p>Non sono presenti sedi periferiche.</p>"},{"title":"Oggetto sociale","content":"<p>La società ha per oggetto esclusivo lo sviluppo, la produzione e la commercializzazione di un prodotto innovativo ad alto valore tecnologico, costituito da una piattaforma software di orchestrazione basata su intelligenza artificiale, destinata a governare i processi decisionali complessi di organizzazioni che gestiscono asset e servizi ad alta criticità. Il nucleo tecnologico della piattaforma è unico e condiviso ed è declinato in tre o più pillar applicativi, gestiti come progetti sulla medesima piattaforma: i primi sono un applicativo dedicato alle infrastrutture critiche, quali aeroporti, data center, strutture ospedaliere e impianti energetici; un applicativo dedicato alla pubblica amministrazione e agli enti governativi; un applicativo dedicato alle imprese.</p><p>Nell'ambito di tale oggetto, la piattaforma opera mediante:</p><ul><li>un motore decisionale proprietario deterministico e tracciabile, che governa in modo identico e tracciabile tutti i moduli della piattaforma, indipendentemente dal tipo di infrastruttura o di decisione trattata;</li><li>un layer di intelligenza artificiale sovrano per costruzione, con instradamento dei dati in funzione della relativa riservatezza;</li><li>un protocollo di classificazione del rischio che assicura il controllo umano sulle decisioni ad alto impatto (“Human-Expert-in-the-loop”);</li><li>un'architettura a gemello digitale, che rappresenta l'infrastruttura sia come twin topologico sia come twin logico, capace di evolvere dal modello digitale di progettazione al gemello digitale dell'infrastruttura realizzata;</li><li>un meccanismo di apprendimento incrementale basato sul giudizio di esperti, con sottoposizione degli output a un controllo automatico di non riconducibilità al cliente d'origine prima di poter essere condivise tra clienti diversi;</li><li>una organizzazione secondo un'architettura modulare, che consente l'estensione del nucleo tecnologico a nuovi settori e ambiti applicativi tramite configurazioni dichiarative.</li></ul><p>La piattaforma è declinata, tramite pacchetti di dominio configurabili su un nucleo tecnologico comune, in molteplici ambiti applicativi, tra cui le infrastrutture critiche, la pubblica amministrazione e le imprese.</p><p>La società realizza industrialmente i moduli applicativi della piattaforma e ne cura il deployment su ambienti cloud dell'Unione Europea, ambienti nazionali dedicati e nodi on-premise presso il cliente, con meccanismi di aggiornamento sicuro, controllo degli accessi e tracciabilità integrale delle decisioni.</p><p>La società commercializza la piattaforma, in configurazione enterprise e multi-tenant, nei confronti di operatori di infrastrutture critiche e fondi infrastrutturali, amministrazioni pubbliche ed enti governativi, nonché imprese e privati, con profili contrattuali differenziati in funzione del livello di condivisione della conoscenza aggregata tra clienti, ed eroga, quale attività accessoria e strumentale alla commercializzazione della Piattaforma, servizi di personalizzazione, di formazione e di supporto funzionali al relativo utilizzo.</p><p>La società potrà altresì svolgere tutte le attività accessorie e complementari e/o compiere tutte le operazioni comunque necessarie al perseguimento dell'oggetto sociale, incluse, a titolo esemplificativo e non esaustivo, attività di ricerca e sviluppo in ambito intelligenza artificiale, sviluppo e deposito di proprietà intellettuale e brevetti, tutela del know-how riservato, nonché la stipula di accordi con operatori infrastrutturali, amministrazioni pubbliche, imprese, istituti di ricerca e partner tecnologici, con esclusione dello svolgimento, in via prevalente, di attività di agenzia e di consulenza, e con particolare attenzione alla conformità ai requisiti previsti per le start-up innovative dal decreto-legge 18 ottobre 2012, n. 179, convertito, con modificazioni, dalla legge 17 dicembre 2012, n. 221, e successive modificazioni; il tutto comunque nel rispetto della vigente normativa, in particolare per quanto concerne le c.d. attività riservate.</p><p>La Società può, in funzione strumentale al conseguimento dell'oggetto sociale suindicato, compiere qualsiasi altra operazione commerciale, industriale, mobiliare ed immobiliare connessa all'attività sociale e ritenuta dall'Organo Amministrativo necessaria od utile per il conseguimento dell'oggetto sociale; può anche assumere, sia direttamente sia indirettamente, interessenze e partecipazioni in altre società aventi oggetto affine o connesso al proprio, contrarre prestiti a breve, medio e lungo termine, prestare avalli, rilasciare fidejussioni, consentire iscrizioni ipotecarie sui propri immobili, anche a garanzia di obbligazioni di terzi; il tutto comunque nel rispetto della vigente normativa, in particolare per quanto concerne le c.d. attività riservate, e purché tutte tali operazioni non costituiscano attività prevalente della Società, siano svolte in via meramente occasionale e quindi con espressa esclusione del requisito della professionalità, ed esclusa ogni attività mobiliare e finanziaria che possa definirsi \\"da e nei confronti del pubblico\\";</p>"},{"title":"Breve descrizione dell’attività svolta, comprese l’attività e le spese in ricerca e sviluppo","content":"<p>Manthica Technologies S.r.l. sviluppa, produce e commercializza una piattaforma software di orchestrazione basata sull’intelligenza artificiale, progettata per governare i processi decisionali complessi delle organizzazioni che gestiscono asset e servizi ad alta criticità.</p><p>La piattaforma poggia su un unico nucleo tecnologico, declinato in applicativi dedicati alle infrastrutture critiche, come aeroporti, data center, strutture ospedaliere e impianti energetici, alla pubblica amministrazione e agli enti governativi, e alle imprese. Il nucleo comprende un motore decisionale proprietario, deterministico e tracciabile; un livello di intelligenza artificiale sovrano per costruzione, che instrada i dati in base alla loro riservatezza; un protocollo di classificazione del rischio che garantisce il controllo umano sulle decisioni ad alto impatto (Human-Expert-in-the-loop); un’architettura a gemello digitale dell’infrastruttura.</p><p>La società realizza i moduli applicativi e ne cura la messa in esercizio su cloud dell’Unione Europea, su ambienti nazionali dedicati o su nodi on-premise presso il cliente, con aggiornamenti sicuri, controllo degli accessi e tracciabilità integrale delle decisioni. A supporto dell’utilizzo della piattaforma offre servizi di personalizzazione, formazione e assistenza.</p><h3>Ricerca e sviluppo</h3><p>L’attività di ricerca e sviluppo riguarda l’intelligenza artificiale applicata alle decisioni: il motore decisionale proprietario, l’apprendimento incrementale basato sul giudizio di esperti, i controlli che rendono la conoscenza condivisa tra clienti non riconducibile al cliente d’origine e l’estensione modulare della piattaforma a nuovi settori tramite configurazioni dichiarative. La società ne tutela i risultati come proprietà intellettuale e know-how riservato.</p>"},{"title":"Elenco dei soci","content":"<p>Socio unico: Infracorp S.p.A.</p><p>Via Alberto Caroncini 45, 00197 Roma<br>C.F./P.IVA 11437640011 · REA RM-172324<br>PEC infracorp@legalmail.it</p>"},{"title":"Titoli di studio ed esperienze professionali dei soci","content":"<div class=\\"ic-startup-person\\"><h3>Filippo Ghirelli</h3><p>Founder &amp; Executive Chairman, Infracorp</p></div><p>Filippo Ghirelli ha fondato Infracorp nel 2024 e ne guida la strategia come Executive Chairman. Imprenditore italiano, classe 1980, opera da oltre vent’anni all’intersezione tra infrastrutture sistemiche e tecnologia applicata. Il suo percorso lo ha portato dalla direzione di grandi opere internazionali allo sviluppo di piattaforme di intelligenza artificiale per le infrastrutture.</p><p>Infracorp è un gruppo internazionale che sviluppa tecnologie, modelli decisionali e capacità industriali per progettare, realizzare e governare infrastrutture sistemiche.</p><p>Infracorp sviluppa e gestisce infrastrutture su due livelli integrati: l’intelligenza artificiale che le governa, con Manthica e i data center a terra e in orbita su cui opera, e gli asset fisici, con impianti energetici e aeroporti. Il gruppo è organizzato in cinque piattaforme.</p><ul><li><strong>Manthica</strong> è il laboratorio di intelligenza artificiale di Infracorp: sviluppa soluzioni per governi, operatori infrastrutturali e imprese attraverso una piattaforma di orchestrazione indipendente che integra supporto alle decisioni strategiche, sovranità del dato e supervisione umana.</li><li><strong>Adiabat</strong> progetta, realizza e gestisce capacità di calcolo sovrana per gli Stati: da centinaia a migliaia di edge data center sul territorio nazionale, ciascuno basato sul Core Agent Model (CAM) di Manthica, orchestrati come un unico computer e ancorati a campus centrali.</li><li><strong>Space IT</strong> apre la nuova frontiera delle infrastrutture digitali orbitali, integrando data center in orbita, moduli spaziali avanzati e stabilimenti per la produzione di satelliti per estendere l’economia digitale oltre la Terra.</li><li><strong>Mantle</strong> contribuisce a definire il futuro dell’energia, sviluppando progetti strategici nel waste-to-energy e nel nucleare per rafforzare la sicurezza energetica, diversificare l’approvvigionamento e costruire infrastrutture resilienti a sostegno della crescita industriale.</li><li><strong>Riviera</strong> sviluppa, realizza e gestisce asset aeroportuali strategici nei principali mercati regionali europei, con focus su aviazione privata, terminal commerciali di fascia medio-alta, logistica e MRO.</li></ul><p>Critical Resources completa l’architettura del gruppo nelle commodities e nei minerali e metalli strategici. L’obiettivo complessivo è dotare governi e organizzazioni strategiche di infrastrutture, analisi dei dati e intelligenza artificiale sovrane. Questi soggetti mantengono così il pieno controllo sul dato, sulla capacità di calcolo e sui sistemi che supportano le loro decisioni.</p><p>Filippo si è laureato in Ingegneria Civile all’Università di Roma e ha svolto la ricerca per la tesi sperimentale al Massachusetts Institute of Technology. Ha poi completato l’Executive Program in Negotiation della Harvard Business School.</p><p>Filippo ha avviato la carriera in tre grandi progetti infrastrutturali internazionali:</p><ul><li>l’Ambasciata degli Stati Uniti a Conakry, in Guinea, con Bechtel e Astaldi;</li><li>l’Autostrada dell’Anatolia in Turchia, con Astaldi, come vicedirettore generale;</li><li>la Fase IV dell’Alta Velocità di Napoli, con Impregilo, come direttore delle infrastrutture.</li></ul><p>Nel 2007, a 27 anni, è entrato nel Gruppo De Angelis come Chief Technology Officer e dal 2008 ne è stato Direttore Generale. In quel ruolo ha guidato le attività nelle cliniche private e nei grandi sviluppi residenziali e alberghieri in Italia e in Francia.</p><p>Nel 2009 ha fondato Genera Group e nel 2014 l’ha trasformata da impresa di costruzioni in Energy Service Company. Sotto la sua guida il gruppo ha:</p><ul><li>attratto 300 milioni di euro di impegni di investimento da fondi internazionali;</li><li>realizzato progetti di efficienza energetica e di processo su scala industriale per Unilever, Pirelli, Johnson &amp; Johnson, Bosch ed Edison;</li><li>sviluppato una piattaforma proprietaria di intelligenza artificiale per il monitoraggio e l’ottimizzazione dei consumi, che è diventata l’asset distintivo del gruppo nella gestione di portafogli energetici multisito.</li></ul><p>Tra il 2020 e il 2024 ha concluso 14 exit nel settore, tra cui la cessione di Genera Group a SUSI Partners.</p><p>Con Infracorp Filippo porta la stessa logica su scala sistemica: ogni infrastruttura nasce e opera insieme all’intelligenza che ne governa progettazione, finanziamento e gestione. Ha dato vita a InfraCore, la piattaforma di Manthica dedicata a governi, investitori istituzionali e sviluppatori. InfraCore accompagna un’infrastruttura dall’analisi della domanda alla gestione operativa, con un digital model in fase di progetto e un digital twin sull’asset in esercizio.</p><p>Dal 2018 le sue partecipazioni sono riunite nel single family office Sophrance, che oltre a Infracorp detiene investimenti in oil &amp; gas, real estate e venture capital. È stato Chairman dello YPO Monaco &amp; French Riviera Chapter. È Copresidente del Monaco Ambassadors Club, presieduto ad honorem da S.A.S. il Principe Alberto II. Presiede inoltre la Fondazione The Ghirelli Initiative, dedicata alla ricerca sulla malattia di Alzheimer e allo studio degli effetti sociali della perdita di lavoro legata all’adozione dell’intelligenza artificiale.</p>"}]}`);
+const contactForm = {"title":"Tell us about your project","description":"Share what you want to build or improve. This preview does not send messages.","emailPlaceholder":"Email","firstNamePlaceholder":"First Name","lastNamePlaceholder":"Last Name","messagePlaceholder":"Message","submitButton":"Preview inquiry","confirmationTitle":"Inquiry preview complete","confirmationMessage":"Your details passed the form check. No message was sent.","closeButton":"Close"};
 const en = {
   homeHeader,
   homeOVFH,
@@ -16349,14 +16265,7 @@ const en = {
   homeCardsScroll,
   homeNews,
   homeLBTFT,
-  contactForm,
-  infracore,
-  manthica,
-  adiabat,
-  spaceit,
-  mantle,
-  riviera,
-  startupInnovativa
+  contactForm
 };
 const i18n_SMdHjDdqIId1QK07LHAPEyr3HZfMyKcn2rAtnZisyJE = /* @__PURE__ */ defineNuxtPlugin((nuxtApp) => {
   nuxtApp.vueApp.config.globalProperties.$t = (e) => {
@@ -23936,9 +23845,6 @@ function requireReCaptchaVuePlugin() {
   return ReCaptchaVuePlugin;
 }
 var ReCaptchaVuePluginExports = requireReCaptchaVuePlugin();
-const recaptcha_lh6q9BA4JW_hxBMqztY0u3OzGZVC07QRobPWzAPkzqQ = /* @__PURE__ */ defineNuxtPlugin((nuxtApp) => {
-  nuxtApp.vueApp.use(ReCaptchaVuePluginExports.VueReCaptcha, { siteKey: "6LdEBvkrAAAAACShdKrJYI87jLnhzRg2CvbvpMPg" });
-});
 const site_uxbiBr31qU4kx7WYqfdZZcNqJ2pCft1IKhEYAowiiBc = /* @__PURE__ */ defineNuxtPlugin(() => {
   const site = useSite();
   return {
@@ -23961,7 +23867,6 @@ const plugins = [
   animate_1MY2JJFgCJ554zj0WkzEgGqMxNdIOpe_c9ooicWtM1M,
   i18n_SMdHjDdqIId1QK07LHAPEyr3HZfMyKcn2rAtnZisyJE,
   lenis_client_4LxE3teLPytGU5rsn7QUsqpmbs5IWA12TrrawL01aN0,
-  recaptcha_lh6q9BA4JW_hxBMqztY0u3OzGZVC07QRobPWzAPkzqQ,
   site_uxbiBr31qU4kx7WYqfdZZcNqJ2pCft1IKhEYAowiiBc
 ];
 const _export_sfc = (sfc, props) => {
@@ -23973,587 +23878,12 @@ const _export_sfc = (sfc, props) => {
 };
 const _sfc_main$b = {};
 const _hoisted_1$5 = { class: "ic-loader-wrapper" };
-function _sfc_render$9(_ctx, _cache) {
-  return openBlock(), createElementBlock("div", _hoisted_1$5, [..._cache[0] || (_cache[0] = [
+function _sfc_render$9() {
+  return openBlock(), createElementBlock("div", _hoisted_1$5, [
     createBaseVNode("div", { class: "ic-loader-animation" }, [
-      createBaseVNode("svg", {
-        id: "eExyZTGsjq51",
-        xmlns: "http://www.w3.org/2000/svg",
-        "xmlns:xlink": "http://www.w3.org/1999/xlink",
-        viewBox: "0 0 512 512",
-        "shape-rendering": "geometricPrecision",
-        "text-rendering": "geometricPrecision",
-        "project-id": "06db565364ab4fc685535734ea823b72",
-        "export-id": "0207ab5b42f64841b7e3e525ceb2baed",
-        cached: "false"
-      }, [
-        createBaseVNode("rect", {
-          width: "512",
-          height: "512",
-          rx: "0",
-          ry: "0",
-          transform: "translate(0-.000008)",
-          fill: "#101b23",
-          "stroke-width": "0"
-        }),
-        createBaseVNode("g", { mask: "url(#eExyZTGsjq55)" }, [
-          createBaseVNode("path", {
-            d: "M24,39.85v-38.919977h5.52L46,22.08l3.04,4.25h.24l-.18-8.79v-16.609977h7.55v38.919977h-5.52L34.76,18.41l-3.12-4.28h-.21l.13,8.98v16.74h-7.55-.01Z",
-            transform: "translate(75.595001 235.609995)",
-            fill: "#fff"
-          }),
-          createBaseVNode("mask", {
-            id: "eExyZTGsjq55",
-            "mask-type": "alpha",
-            x: "-150%",
-            y: "-150%",
-            height: "400%",
-            width: "400%"
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq56",
-              d: "M103.301143,275.459965v-35.129978l27.338664,34.060008",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "8",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            })
-          ])
-        ]),
-        createBaseVNode("g", { mask: "url(#eExyZTGsjq59)" }, [
-          createBaseVNode("path", {
-            d: "M72.95,39.85v-38.919977h22.18v6.789997h-14.63v10.10998h12.28v6.79h-12.28v15.23h-7.55Z",
-            transform: "translate(75.595001 235.609995)",
-            fill: "#fff"
-          }),
-          createBaseVNode("mask", {
-            id: "eExyZTGsjq59",
-            "mask-type": "alpha",
-            x: "-150%",
-            y: "-150%",
-            height: "400%",
-            width: "400%"
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq510",
-              d: "M152.259285,275.459995v-38.920007",
-              transform: "translate(-.18328 0.42)",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "8",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            }),
-            createBaseVNode("path", {
-              id: "eExyZTGsjq511",
-              d: "M152.259285,275.459995v-38.920007",
-              transform: "matrix(0-1 0.458343 0 47.585233 410.513488)",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "10",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            })
-          ])
-        ]),
-        createBaseVNode("g", { mask: "url(#eExyZTGsjq514)" }, [
-          createBaseVNode("path", {
-            d: "M108.95,39.85v-38.919977h7.55v38.919977h-7.55Zm5.28-14.1v-6.23h7.21c1.3,0,2.45-.25,3.43-.74s1.76-1.18,2.31-2.07.83-1.92.83-3.1c0-1.83-.63-3.27-1.9-4.31998s-2.93-1.57-4.99-1.57h-6.89v-6.789997h8.08c2.48,0,4.71.459997,6.69,1.369997s3.55,2.24,4.71,3.99s1.74,3.86998,1.74,6.38998-.6,4.65-1.8,6.63-2.91,3.54-5.15,4.7-4.9,1.74-8,1.74h-6.28.01Zm16,14.1l-8.95-15.18l5.68-4.49l11.83,19.67h-8.55-.01Z",
-            transform: "translate(75.595001 235.609965)",
-            fill: "#fff"
-          }),
-          createBaseVNode("mask", {
-            id: "eExyZTGsjq514",
-            "mask-type": "alpha",
-            x: "-150%",
-            y: "-150%",
-            height: "400%",
-            width: "400%"
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq515",
-              d: "M208.985554,280.568541l-11.520553-19.848546",
-              transform: "translate(3-2)",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "8",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            }),
-            createBaseVNode("path", {
-              id: "eExyZTGsjq516",
-              d: "M188.325001,239.889411q19.450823-.999475,18.801408,8.400554c-.649415,9.400029-7.661408,9.400029-18.801408,9.420029",
-              transform: "translate(0 0.000001)",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "8",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            })
-          ])
-        ]),
-        createBaseVNode("g", { mask: "url(#eExyZTGsjq519)" }, [
-          createBaseVNode("path", {
-            d: "M216,40.27c-2.83,0-5.5-.5-8-1.49s-4.7-2.39-6.61-4.18-3.41-3.91-4.49-6.34-1.62-5.07-1.62-7.92.54-5.51,1.62-7.93s2.57-4.51999,4.46-6.29999s4.08-3.16,6.56-4.13s5.12-1.47,7.92-1.47c2.08,0,4.14.28,6.19.83s3.93,1.39,5.64,2.52L224.82,10.59c-1-.97999-2.29-1.75999-3.87-2.33999s-3.24-.86-5-.86-3.35.31-4.91.92-2.97,1.5-4.2,2.63999-2.21,2.5-2.93,4.08-1.08,3.32-1.08,5.24.35,3.62,1.04,5.21s1.66,2.98,2.88,4.16s2.63,2.09,4.24,2.75s3.32.98,5.15.98c1.06,0,2.13-.12,3.23-.36s2.13-.59,3.1-1.07s1.79-1.06,2.46-1.77l2.85,6.71c-1.67,1.11-3.55,1.95-5.62,2.52s-4.13.86-6.15.86l-.01.01Z",
-            transform: "translate(75.595001 235.609995)",
-            fill: "#fff"
-          }),
-          createBaseVNode("mask", {
-            id: "eExyZTGsjq519",
-            "mask-type": "alpha",
-            x: "-150%",
-            y: "-150%",
-            height: "400%",
-            width: "400%"
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq520",
-              d: "M303.375001,268.619995q-8.638446,5.69994-17.514223,2.84997c-8.875777-2.84997-11.529099-11.665889-11.39658-14.68293s.395801-9.367054,7.960801-14.807051q7.565-5.439997,19.735534.42003",
-              transform: "translate(.000004 0.000001)",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "8",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            })
-          ])
-        ]),
-        createBaseVNode("g", { mask: "url(#eExyZTGsjq523)" }, [
-          createBaseVNode("path", {
-            d: "M147.86,39.85L163.97,0.930023h6.36L186.44,39.85h-8.03l-4.12-10.43-.69-2.88-6.36-16.5h-.21l-6.36,16.5-.69,2.88-4.12,10.43h-8Zm8.63-8.45v-6.36h21.31v6.36h-21.31Z",
-            transform: "translate(75.595001 235.609995)",
-            fill: "#fff"
-          }),
-          createBaseVNode("mask", {
-            id: "eExyZTGsjq523",
-            "mask-type": "alpha",
-            x: "-150%",
-            y: "-150%",
-            height: "400%",
-            width: "400%"
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq524",
-              d: "M226.667069,276.928655c4.630524-11.552988,14.998556-40.388637,14.998556-40.388637l17.279376,40.970511",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "8",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            })
-          ])
-        ]),
-        createBaseVNode("g", { mask: "url(#eExyZTGsjq527)" }, [
-          createBaseVNode("path", {
-            d: "M257.52,40.27c-2.78,0-5.37-.5-7.78-1.5s-4.51-2.41-6.32-4.22-3.23-3.93-4.24-6.34-1.52-5.02-1.52-7.84.51-5.4,1.52-7.82s2.42-4.50999,4.22-6.30999s3.91-3.2,6.31-4.21s4.98-1.52,7.75-1.52s5.43.51,7.83,1.52s4.51,2.42,6.31,4.21s3.2,3.89999,4.2,6.30999s1.49,5.02,1.49,7.84-.5,5.4-1.49,7.82-2.39,4.52-4.2,6.34-3.9,3.22-6.3,4.22-4.99,1.5-7.79,1.5h.01Zm-.08-6.89c1.76,0,3.38-.34,4.87-1s2.79-1.59,3.91-2.77s1.99-2.56,2.6-4.13.92-3.28.92-5.11-.31-3.59-.94-5.16-1.5-2.94-2.61-4.11-2.42-2.06999-3.92-2.71999-3.11-.98-4.83-.98-3.3.32-4.78.98-2.77,1.56-3.88,2.71999-1.98,2.53-2.61,4.11-.95,3.3-.95,5.16.31,3.54.94,5.12s1.49,2.97,2.59,4.15s2.39,2.1,3.88,2.76s3.09.99,4.82.99l-.01-.01Z",
-            transform: "translate(75.595001 235.609995)",
-            fill: "#fff"
-          }),
-          createBaseVNode("mask", {
-            id: "eExyZTGsjq527",
-            "mask-type": "alpha",
-            x: "-150%",
-            y: "-150%",
-            height: "400%",
-            width: "400%"
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq528",
-              d: "M322.724576,268.619995q-5.954204-5.14997-5.954204-12.74c0-7.59003,4.878539-12.457706,8.594629-14.79111s12.11-2.080204,15.57.080463s8.100719,7.250587,8.100719,13.220617-1.850632,11.38006-5.310507,14.23003",
-              transform: "translate(.000001 0)",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "9",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            })
-          ])
-        ]),
-        createBaseVNode("g", { mask: "url(#eExyZTGsjq531)" }, [
-          createBaseVNode("path", {
-            d: "M291.28,39.85v-38.919977h7.55v38.919977h-7.55Zm5.28-14.1v-6.23h7.21c1.3,0,2.45-.25,3.43-.74s1.76-1.18,2.31-2.07.83-1.92.83-3.1c0-1.83-.63-3.27-1.9-4.31998s-2.93-1.57-4.99-1.57h-6.89v-6.789997h8.08c2.48,0,4.71.459997,6.69,1.369997s3.55,2.24,4.71,3.99s1.74,3.86998,1.74,6.38998-.6,4.65-1.8,6.63-2.91,3.54-5.15,4.7-4.9,1.74-8,1.74h-6.28.01Zm16,14.1l-8.95-15.18l5.68-4.49l9.73,15.68-6.45,3.99h-.01Z",
-            transform: "translate(75.595001 235.609965)",
-            fill: "#fff"
-          }),
-          createBaseVNode("mask", {
-            id: "eExyZTGsjq531",
-            "mask-type": "alpha",
-            x: "-150%",
-            y: "-150%",
-            height: "400%",
-            width: "400%"
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq532",
-              d: "M188.325001,239.889411q19.04021-.855859,18.801408,8.400554c-.238802,9.256413-7.661408,9.400029-18.801408,9.420029",
-              transform: "translate(182.629445 0.000001)",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "8",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            }),
-            createBaseVNode("path", {
-              id: "eExyZTGsjq533",
-              d: "M78.945,275.459995v-38.919977",
-              transform: "translate(291.445032 0)",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "8",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            })
-          ])
-        ]),
-        createBaseVNode("g", { mask: "url(#eExyZTGsjq536)" }, [
-          createBaseVNode("path", {
-            d: "M334.76,39.85v-38.919977h7.55v38.919977h-7.55Zm5.96-13.44v-6.73h6.55c1.32,0,2.47-.26,3.45-.78s1.73-1.24,2.27-2.15.81-1.96.81-3.14c0-1.83-.62-3.27-1.85-4.31998s-2.9-1.57-4.99-1.57h-6.23v-6.789997h6.71c2.85,0,5.31.509997,7.38,1.529997s3.66,2.46,4.77,4.33s1.66,4.05998,1.66,6.56998-.56,4.84-1.69,6.8-2.71,3.49-4.74,4.59-4.41,1.65-7.14,1.65h-6.94l-.02.01Z",
-            transform: "translate(75.595001 235.609995)",
-            fill: "#fff"
-          }),
-          createBaseVNode("mask", {
-            id: "eExyZTGsjq536",
-            "mask-type": "alpha",
-            x: "-150%",
-            y: "-150%",
-            height: "400%",
-            width: "400%"
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq537",
-              d: "M188.325001,239.889411q19.04021-.855859,18.801408,8.400554c-.238802,9.256413-7.661408,9.400029-18.801408,9.420029",
-              transform: "translate(225.872922 0.502655)",
-              fill: "none",
-              stroke: "#3f5787",
-              "stroke-width": "9",
-              "stroke-dashoffset": "100",
-              "stroke-dasharray": "100"
-            })
-          ])
-        ]),
-        createBaseVNode("g", null, [
-          createBaseVNode("g", { mask: "url(#eExyZTGsjq541)" }, [
-            createBaseVNode("path", {
-              d: "M-0.440002,39.85v-38.919977h7.580002v38.919977h-7.580002Z",
-              transform: "translate(75.595001 235.609995)",
-              fill: "#39c6f3"
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq541",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%"
-            }, [
-              createBaseVNode("path", {
-                id: "eExyZTGsjq542",
-                d: "M78.945,275.459995v-38.919977",
-                fill: "none",
-                stroke: "#3f5787",
-                "stroke-width": "8",
-                "stroke-dashoffset": "100",
-                "stroke-dasharray": "100"
-              })
-            ])
-          ]),
-          createBaseVNode("g", { mask: "url(#eExyZTGsjq545)" }, [
-            createBaseVNode("path", {
-              d: "M49.06,39.85v-38.920007h7.58v38.920007h-7.58Z",
-              transform: "translate(75.595001 235.609995)",
-              fill: "#39c6f3"
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq545",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%"
-            }, [
-              createBaseVNode("path", {
-                id: "eExyZTGsjq546",
-                d: "M78.945,275.459995v-38.919977",
-                transform: "matrix(-1 0 0-1 207.390001 512.000012)",
-                fill: "none",
-                stroke: "#3f5787",
-                "stroke-width": "8",
-                "stroke-dashoffset": "100",
-                "stroke-dasharray": "100"
-              })
-            ])
-          ]),
-          createBaseVNode("g", { mask: "url(#eExyZTGsjq549)" }, [
-            createBaseVNode("path", {
-              d: "M95.12,8.50999h-22.18v-7.579997h22.18v7.579997Z",
-              transform: "translate(75.595001 235.609995)",
-              fill: "#39c6f3"
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq549",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%"
-            }, [
-              createBaseVNode("path", {
-                id: "eExyZTGsjq550",
-                d: "M78.945,275.459995v-38.919977",
-                transform: "matrix(0-1-.569888 0 305.516333 319.274988)",
-                fill: "none",
-                stroke: "#3f5787",
-                "stroke-width": "8",
-                "stroke-dashoffset": "100",
-                "stroke-dasharray": "100"
-              })
-            ])
-          ]),
-          createBaseVNode("g", { mask: "url(#eExyZTGsjq553)" }, [
-            createBaseVNode("path", {
-              d: "M108.94,39.85v-38.920007h7.58v38.920007h-7.58Z",
-              transform: "translate(75.595001 235.609995)",
-              fill: "#39c6f3"
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq553",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%"
-            }, [
-              createBaseVNode("path", {
-                id: "eExyZTGsjq554",
-                d: "M78.945,275.459995v-38.919977",
-                transform: "translate(109.380001 0)",
-                fill: "none",
-                stroke: "#3f5787",
-                "stroke-width": "8",
-                "stroke-dashoffset": "100",
-                "stroke-dasharray": "100"
-              })
-            ])
-          ]),
-          createBaseVNode("g", { mask: "url(#eExyZTGsjq557)" }, [
-            createBaseVNode("path", {
-              d: "M154.56,24.64h28.79v7.58h-28.79v-7.58Z",
-              transform: "translate(75.595001 235.609995)",
-              fill: "#39c6f3"
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq557",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%"
-            }, [
-              createBaseVNode("path", {
-                id: "eExyZTGsjq558",
-                d: "M78.945,275.459995v-38.919977",
-                transform: "matrix(0-1.000006-.739723 0 433.919096 342.985465)",
-                fill: "none",
-                stroke: "#3f5787",
-                "stroke-width": "8",
-                "stroke-dashoffset": "100",
-                "stroke-dasharray": "100"
-              })
-            ])
-          ]),
-          createBaseVNode("g", { mask: "url(#eExyZTGsjq561)" }, [
-            createBaseVNode("path", {
-              d: "M206.83,10.96c1.23-1.14001,2.63-2.03001,4.2-2.64001s3.2-.92,4.91-.92s3.43.29,5,.86s2.86,1.35,3.87,2.34001l2.85-6.73001c-1.71-1.13-3.59-1.97-5.64-2.52s-4.11-.830001-6.19-.830001c-2.8,0-5.44.490001-7.92,1.470001s-4.67,2.36-6.56,4.13c-.08.08-.14.17-.22.25L206.18,11.71c.22-.24.41-.51.65-.73v-.02Z",
-              transform: "translate(75.595001 235.609995)",
-              fill: "#39c6f3"
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq561",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%"
-            }, [
-              createBaseVNode("path", {
-                id: "eExyZTGsjq562",
-                d: "M278.760502,244.797655q10.324628-8.667671,23.537693-1.78767",
-                fill: "none",
-                stroke: "#3f5787",
-                "stroke-width": "8",
-                "stroke-dashoffset": "100",
-                "stroke-dasharray": "100"
-              })
-            ])
-          ]),
-          createBaseVNode("g", { mask: "url(#eExyZTGsjq565)" }, [
-            createBaseVNode("path", {
-              d: "M262.34,32.37c-1.49.67-3.11,1-4.87,1s-3.33-.33-4.82-.99c-1.48-.66-2.77-1.57-3.87-2.75l-5.44,4.76c0,0,.07.09.11.13c1.81,1.81,3.92,3.22,6.32,4.22s5,1.5,7.78,1.5s5.39-.5,7.79-1.5c2.13-.89,3.99-2.16,5.65-3.69l-5.13-5.13c-1.03,1-2.19,1.84-3.52,2.43v.02Z",
-              transform: "translate(75.595001 235.609995)",
-              fill: "#39c6f3"
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq565",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%"
-            }, [
-              createBaseVNode("path", {
-                id: "eExyZTGsjq566",
-                d: "M321.068474,267.383334q12.704927,10.126957,23.535356.446661",
-                transform: "matrix(-1 0 0 1 665.672304 0)",
-                fill: "none",
-                stroke: "#3f5787",
-                "stroke-width": "8",
-                "stroke-dashoffset": "100",
-                "stroke-dasharray": "100"
-              })
-            ])
-          ]),
-          createBaseVNode("g", { mask: "url(#eExyZTGsjq569)" }, [
-            createBaseVNode("path", {
-              d: "M312.68,40.02L301.77,22.1l6.47-3.94l10.91,17.92-6.47,3.94Z",
-              transform: "translate(75.595001 235.609995)",
-              fill: "#39c6f3"
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq569",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%"
-            }, [
-              createBaseVNode("path", {
-                id: "eExyZTGsjq570",
-                d: "M78.945,275.459995v-38.919977",
-                transform: "matrix(-.853776 0.52064-.287316-.471157 527.00923 344.214281)",
-                fill: "none",
-                stroke: "#3f5787",
-                "stroke-width": "8",
-                "stroke-dashoffset": "100",
-                "stroke-dasharray": "100"
-              })
-            ])
-          ]),
-          createBaseVNode("g", { mask: "url(#eExyZTGsjq573)" }, [
-            createBaseVNode("path", {
-              d: "M334.74,39.85v-38.920007h7.58v38.920007h-7.58Z",
-              transform: "translate(75.595001 235.609995)",
-              fill: "#39c6f3"
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq573",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%"
-            }, [
-              createBaseVNode("path", {
-                id: "eExyZTGsjq574",
-                d: "M78.945,275.459995v-38.919977",
-                transform: "matrix(1 0 0-1 335.180001 512.000012)",
-                fill: "none",
-                stroke: "#3f5787",
-                "stroke-width": "8",
-                "stroke-dashoffset": "100",
-                "stroke-dasharray": "100"
-              })
-            ])
-          ])
-        ]),
-        createBaseVNode("path", {
-          d: "",
-          fill: "none",
-          stroke: "#3f5787",
-          "stroke-width": "1.024"
-        }),
-        createBaseVNode("g", {
-          id: "eExyZTGsjq576",
-          transform: "matrix(.731429 0 0 0.731429 371.843657 452.754286)",
-          style: { "display": "inline!important", "fill": "rgb(0, 0, 0)!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "none!important", "opacity": "1!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "1px!important", "transform": "matrix(0.731429, 0, 0, 0.731429, 371.843657, 452.754286)!important", "transform-origin": "0px 0px!important", "visibility": "visible!important" }
-        }, [
-          createBaseVNode("rect", {
-            id: "eExyZTGsjq577",
-            width: "174.999869",
-            height: "61.249954",
-            rx: "28",
-            ry: "28",
-            transform: "matrix(1 0 0 1-8.375042-5.249997)",
-            opacity: "0.2",
-            fill: "#112346",
-            "stroke-width": "0",
-            style: { "display": "inline!important", "height": "61.25px!important", "fill": "rgb(17, 35, 70)!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "none!important", "opacity": "0.2!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "0px!important", "transform": "matrix(1, 0, 0, 1, -8.375042, -5.249997)!important", "transform-origin": "0px 0px!important", "visibility": "visible!important", "width": "175px!important", "x": "0px!important", "y": "0px!important" }
-          }),
-          createBaseVNode("path", {
-            id: "eExyZTGsjq578",
-            d: "M100.296,8.840967h1.86105v8.05706h-1.86105v-8.05706Zm.93793-1.32776c-.33752,0-.62035-.10561-.84864-.31684-.22829-.22129-.34251-.49288-.34251-.81477s.11422-.58843.34251-.79967c.22829-.22129.51112-.33193.84864-.33193s.62035.10562.84864.31685c.22829.20117.34251.45766.34251.76949c0,.33195-.11422.61358-.34251.84494-.21832.22129-.5013.33193-.84864.33193Zm17.50762,4.76743v4.61696h-1.86105v-4.37556c0-.70411-.16378-1.23218-.49133-1.58425-.32755-.3621-.7941-.54316-1.39949-.54316-.68501,0-1.2259.21123-1.62294.63369-.39705.41241-.59557,1.0109-.59557,1.7955v4.07379h-1.86105v-11.19538h1.86105v4.07379c.30776-.33195.68486-.58341,1.13162-.75441.45658-.18106.96271-.27159,1.51855-.27159c1.00259,0,1.80651.29673,2.41206.8902.60539.59346.90817,1.4736.90817,2.64042h-.00002Zm-11.14925,4.72426c-.87342,0-1.54846-.23136-2.02483-.69407-.47652-.46269-.71478-1.13663-.71478-2.02181v-3.87763h-1.3102v-1.50882h1.3102v-1.84075h1.8612v1.84075h2.12908v1.50882h-2.12908v3.83237c0,.39231.09428.69407.28283.9053.18855.20117.46156.30176.81888.30176.41684,0,.76433-.11065,1.04218-.33195l.52109,1.34285c-.21832.18106-.48634.31685-.80392.40738-.30776.09053-.63531.13579-.98265.13579v.00001Zm-13.2957-.10591l-2.05474-5.55243-2.08436,5.55243h-1.78672l-2.91819-8.05706h1.75696l2.09931,5.94472l2.18861-5.94472h1.56327l2.14403,5.97489l2.15884-5.97489h1.65271l-2.93315,8.05706h-1.78657Zm-13.58488-3.98495c0,.13076-.00982.31685-.02976.55826h-6.23841c.10923.59347.39221,1.06623.84879,1.41829.4664.34199,1.04218.51299,1.72704.51299.87342,0,1.59303-.2917,2.15884-.87511l.99761,1.16179c-.35731.43252-.80906.75943-1.35492.98072s-1.16138.33195-1.84625.33195c-.87342,0-1.64274-.17603-2.30766-.52808-.66507-.35206-1.18118-.83991-1.54846-1.46355-.35731-.63369-.53605-1.34787-.53605-2.14251c0-.78458.17375-1.48869.52109-2.11234.35731-.63371.84864-1.12657,1.47398-1.47863s1.33015-.52808,2.11427-.52808c.77415,0,1.464.17603,2.06955.52808.61537.34199,1.09189.82985,1.42926,1.46354.34749.62364.52109,1.34788.52109,2.1727l-.00001-.00002Zm-4.01989-2.65551c-.59557,0-1.1017.18106-1.5187.54318-.40687.35206-.6551.82481-.74439,1.41829h4.51122c-.07932-.58341-.32256-1.05617-.72943-1.41829-.40702-.36212-.9133-.54318-1.5187-.54318Zm-7.67538,6.63907v-1.04108c-.30776.38223-.68985.66889-1.14643.86002-.44676.19112-.94291.28668-1.48893.28668-.76433,0-1.45403-.17101-2.06955-.51301-.60539-.34199-1.08191-.82481-1.42925-1.44846-.34749-.63369-.52109-1.35793-.52109-2.17268s.17359-1.53397.52109-2.1576c.34734-.62364.82386-1.10646,1.42925-1.44846.61552-.34201,1.30522-.51301,2.06955-.51301.52607,0,1.00743.09053,1.44421.27159s.8089.45265,1.11666.81477v-4.13414h1.86105v11.19538h-1.78656Zm-.35731-2.70078c.20834-.38223.31259-.82481.31259-1.32774s-.10425-.94553-.31259-1.32776c-.2085-.38223-.49133-.67394-.84864-.87511-.35746-.21125-.75935-.31685-1.2061-.31685-.4466,0-.84864.10561-1.20595.31685-.35731.20117-.64014.49288-.84864.87511s-.31259.82481-.31259,1.32776.1041.94551.31259,1.32774.49132.67897.84864.8902c.35731.20118.75935.30176,1.20595.30176.44676,0,.84864-.10058,1.2061-.30176.35731-.21123.64014-.50796.84864-.8902ZM56.93698,8.749727c1.1712,0,2.06456.28667,2.67993.86002.62534.56329.93793,1.41829.93793,2.56499v4.72257h-1.75681v-.98072c-.22829.35206-.55584.62363-.98265.81475-.41699.18106-.92312.27159-1.5187.27159s-1.11666-.10059-1.56327-.30176c-.44671-.21125-.79411-.49791-1.04225-.86003-.23823-.37217-.35733-.78961-.35733-1.25231c0-.72424.26304-1.30262.7891-1.73514.536-.44259,1.37467-.66388,2.51626-.66388h2.05459v-.1207c0-.56329-.16876-.99581-.50628-1.29757-.32755-.30178-.81888-.45265-1.47398-.45265-.4466,0-.88837.0704-1.32501.21123-.42681.14083-.78911.33696-1.08691.58844l-.72956-1.37302c.41689-.32189.91812-.56832,1.50373-.73932s1.20595-.2565,1.8612-.2565l.00001.00001Zm-.25322,6.88017c.46655,0,.8784-.10562,1.23587-.31685.36714-.22129.62519-.53312.77415-.93545v-.93547h-1.92073c-1.07194,0-1.60784.35709-1.60784,1.07126c0,.34199.13386.61357.40188.81475s.6403.30176,1.11666.30176h.00001Zm-10.69116.06065h-.86354l-3.42441-5.7033v6.91036h-1.8462v-10.56169h1.59309l4.13907,7.00089l4.06463-7.00089h1.59309l.01488,10.56169h-1.8313l-.0149-7.00089-3.42441,5.79383ZM109.33381,29.33985v15.15h-3.372v-1.962c-.57764.71189-1.32435,1.2678-2.172,1.617-.90563.36793-1.87555.55151-2.853.54-1.37977.02378-2.74245-.30785-3.957-.963-1.13745-.62625-2.07375-1.56255-2.7-2.7-1.30391-2.56373-1.30391-5.59627,0-8.16.6281-1.13606,1.56394-2.0719,2.7-2.7c1.21546-.65275,2.57751-.98423,3.957-.963.92501-.00857,1.84259.16578,2.7.513.8172.33509,1.54983.84741,2.145,1.5v-.762c0-.28643.11378-.56114.31633-.76367s.47724-.31633.76367-.31633l2.472-.03Zm-4.767,11.01c1.70241-1.9736,1.70241-4.8964,0-6.87-1.79985-1.74394-4.65915-1.74394-6.459,0-1.68467,1.98016-1.68467,4.88984,0,6.87.84101.87157,2.01145,1.34672,3.222,1.308c1.21374.03854,2.38799-.43377,3.237-1.302v-.006Zm17.94,3.324c-.4506.35546-.96927.61479-1.524.762-.61408.17233-1.2492.25816-1.887.255-1.41013.09088-2.79902-.37927-3.864-1.308-.9622-1.0234-1.45181-2.403-1.35-3.804v-13.59h2.469c.28643,0,.56114.11378.76367.31633s.31633.47724.31633.76367v2.379h4.047v2.853h-4.047v7.2c-.04376.61441.15433,1.2216.552,1.692.40613.41048.96838.62774,1.545.597.22613.00135.45196-.01672.675-.054.80958-.16952,1.6251.26156,1.941,1.026l.363.912Zm5.079.027c-1.20043-.63362-2.19844-1.59212-2.88-2.766-1.3796-2.49392-1.3796-5.52208,0-8.016.68541-1.16705,1.68279-2.11975,2.88-2.751c2.61457-1.32565,5.70443-1.32565,8.319,0c1.19702.63151,2.19433,1.58416,2.88,2.751c1.3796,2.49392,1.3796,5.52208,0,8.016-.68182,1.17368-1.67976,2.13211-2.88,2.766-2.61457,1.32565-5.70443,1.32565-8.319,0Zm7.392-3.369c1.70241-1.9736,1.70241-4.8964,0-6.87-1.79985-1.74394-4.65915-1.74394-6.459,0-1.68467,1.98016-1.68467,4.88984,0,6.87.84101.87157,2.01145,1.34672,3.222,1.308c1.21059.04404,2.38438-.42048,3.237-1.281v-.027Zm17.022-11.16v3.372c-.27077-.05406-.54592-.08318-.822-.087-1.19439-.06706-2.36247.36798-3.222,1.2-.83467.95959-1.25439,2.2112-1.167,3.48v7.353h-3.552v-15.15h2.298c.28643,0,.56113.11379.76367.31633s.31633.47724.31633.76367v1.134c1.014-1.588,2.809-2.382,5.385-2.382Zm-107.022,15.042c-.99952-.24447-1.95011-.65737-2.811-1.221l.621-1.233c.3744-.7399,1.2508-1.07278,2.022-.768.37389.15524.75654.28847,1.146.399.91807.26884,1.86939.4072,2.826.411c2.118,0,3.179-.557,3.183-1.671.01432-.51063-.31898-.96614-.81-1.107-.84397-.28199-1.7129-.4829-2.595-.6-1.03337-.14877-2.05419-.3744-3.054-.675-.77526-.24876-1.47221-.69547-2.022-1.296-.61143-.71083-.9214-1.63215-.864-2.568-.02956-1.38298.6493-2.68527,1.8-3.453c1.44674-.93234,3.1502-1.38576,4.869-1.296c1.05397.00022,2.10457.11896,3.132.354.90209.18897,1.76874.51902,2.568.978l-.675,1.296c-.363.73034-1.21602,1.07232-1.983.795-.9848-.3605-2.02631-.54137-3.075-.534-.81824-.04818-1.63519.11397-2.373.471-.48302.22293-.79719.70118-.81,1.233-.01041.54748.34149,1.03623.864,1.2.87464.31646,1.77934.54264,2.7.675c1.00825.15143,2.00395.37704,2.979.675.77042.2345,1.46702.66444,2.022,1.248.59601.69214.89656,1.59055.837,2.502.02092,1.37985-.67962,2.67062-1.848,3.405-1.50499.92728-3.25673,1.37412-5.022,1.281-1.22607-.00259-2.44614-.17112-3.627-.501Zm44.883-14.874v12.858c0,5.336-2.724,8.004-8.172,8.004-1.40084.00811-2.79608-.17765-4.146-.552-1.17835-.30549-2.28055-.85199-3.237-1.605l1.026-1.713c.30567-.49262.95204-.6455,1.446-.342.51805.29338,1.06493.53264,1.632.714.99571.32459,2.03673.48864,3.084.486c1.664,0,2.884-.378,3.66-1.134.84612-.94702,1.26781-2.19906,1.167-3.465v-.795c-.61114.66419-1.36796,1.17763-2.211,1.5-.91436.34924-1.88627.52327-2.865.513-1.35633.0185-2.69615-.29893-3.9-.924-1.14224-.59206-2.09694-1.49066-2.757-2.595-.68212-1.15978-1.02996-2.48573-1.005-3.831-.02691-1.34077.32116-2.66242,1.005-3.816.65985-1.09557,1.61266-1.98501,2.751-2.568c1.20751-.61258,2.54617-.9215,3.9-.9c1.02537-.01399,2.04386.16934,3,.54.88145.34534,1.65934.91145,2.259,1.644v-.936c0-.28643.11379-.56114.31633-.76367s.47724-.31633.76367-.31633l2.283-.003Zm-4.782,10.263c.86632-.80774,1.34014-1.95125,1.299-3.135.03647-1.17094-.43625-2.30022-1.296-3.096-1.9293-1.58787-4.7127-1.58787-6.642,0-.85642.7974-1.32577,1.92647-1.287,3.096-.04421,1.18189.4251,2.3251,1.287,3.135c1.92186,1.60535,4.71714,1.60535,6.639,0Zm-12.057-10.278l-5.892,13.743c-.36888.86087-1.21443,1.41985-2.151,1.422h-1.902l5.763-13.404.3-.675c.28294-.65223.92704-1.07338,1.638-1.071l2.244-.015Zm-10.785,13.263l-5.889-13.236h2.511c.71819-.00121,1.36666.42953,1.644,1.092l3.492,8.046-1.758,4.098Z",
-            opacity: "0.8",
-            "clip-rule": "evenodd",
-            fill: "#fff",
-            "fill-rule": "evenodd",
-            style: { "d": "path('M100.296,8.840967h1.86105v8.05706h-1.86105v-8.05706Zm.93793-1.32776c-.33752,0-.62035-.10561-.84864-.31684-.22829-.22129-.34251-.49288-.34251-.81477s.11422-.58843.34251-.79967c.22829-.22129.51112-.33193.84864-.33193s.62035.10562.84864.31685c.22829.20117.34251.45766.34251.76949c0,.33195-.11422.61358-.34251.84494-.21832.22129-.5013.33193-.84864.33193Zm17.50762,4.76743v4.61696h-1.86105v-4.37556c0-.70411-.16378-1.23218-.49133-1.58425-.32755-.3621-.7941-.54316-1.39949-.54316-.68501,0-1.2259.21123-1.62294.63369-.39705.41241-.59557,1.0109-.59557,1.7955v4.07379h-1.86105v-11.19538h1.86105v4.07379c.30776-.33195.68486-.58341,1.13162-.75441.45658-.18106.96271-.27159,1.51855-.27159c1.00259,0,1.80651.29673,2.41206.8902.60539.59346.90817,1.4736.90817,2.64042h-.00002Zm-11.14925,4.72426c-.87342,0-1.54846-.23136-2.02483-.69407-.47652-.46269-.71478-1.13663-.71478-2.02181v-3.87763h-1.3102v-1.50882h1.3102v-1.84075h1.8612v1.84075h2.12908v1.50882h-2.12908v3.83237c0,.39231.09428.69407.28283.9053.18855.20117.46156.30176.81888.30176.41684,0,.76433-.11065,1.04218-.33195l.52109,1.34285c-.21832.18106-.48634.31685-.80392.40738-.30776.09053-.63531.13579-.98265.13579v.00001Zm-13.2957-.10591l-2.05474-5.55243-2.08436,5.55243h-1.78672l-2.91819-8.05706h1.75696l2.09931,5.94472l2.18861-5.94472h1.56327l2.14403,5.97489l2.15884-5.97489h1.65271l-2.93315,8.05706h-1.78657Zm-13.58488-3.98495c0,.13076-.00982.31685-.02976.55826h-6.23841c.10923.59347.39221,1.06623.84879,1.41829.4664.34199,1.04218.51299,1.72704.51299.87342,0,1.59303-.2917,2.15884-.87511l.99761,1.16179c-.35731.43252-.80906.75943-1.35492.98072s-1.16138.33195-1.84625.33195c-.87342,0-1.64274-.17603-2.30766-.52808-.66507-.35206-1.18118-.83991-1.54846-1.46355-.35731-.63369-.53605-1.34787-.53605-2.14251c0-.78458.17375-1.48869.52109-2.11234.35731-.63371.84864-1.12657,1.47398-1.47863s1.33015-.52808,2.11427-.52808c.77415,0,1.464.17603,2.06955.52808.61537.34199,1.09189.82985,1.42926,1.46354.34749.62364.52109,1.34788.52109,2.1727l-.00001-.00002Zm-4.01989-2.65551c-.59557,0-1.1017.18106-1.5187.54318-.40687.35206-.6551.82481-.74439,1.41829h4.51122c-.07932-.58341-.32256-1.05617-.72943-1.41829-.40702-.36212-.9133-.54318-1.5187-.54318Zm-7.67538,6.63907v-1.04108c-.30776.38223-.68985.66889-1.14643.86002-.44676.19112-.94291.28668-1.48893.28668-.76433,0-1.45403-.17101-2.06955-.51301-.60539-.34199-1.08191-.82481-1.42925-1.44846-.34749-.63369-.52109-1.35793-.52109-2.17268s.17359-1.53397.52109-2.1576c.34734-.62364.82386-1.10646,1.42925-1.44846.61552-.34201,1.30522-.51301,2.06955-.51301.52607,0,1.00743.09053,1.44421.27159s.8089.45265,1.11666.81477v-4.13414h1.86105v11.19538h-1.78656Zm-.35731-2.70078c.20834-.38223.31259-.82481.31259-1.32774s-.10425-.94553-.31259-1.32776c-.2085-.38223-.49133-.67394-.84864-.87511-.35746-.21125-.75935-.31685-1.2061-.31685-.4466,0-.84864.10561-1.20595.31685-.35731.20117-.64014.49288-.84864.87511s-.31259.82481-.31259,1.32776.1041.94551.31259,1.32774.49132.67897.84864.8902c.35731.20118.75935.30176,1.20595.30176.44676,0,.84864-.10058,1.2061-.30176.35731-.21123.64014-.50796.84864-.8902ZM56.93698,8.749727c1.1712,0,2.06456.28667,2.67993.86002.62534.56329.93793,1.41829.93793,2.56499v4.72257h-1.75681v-.98072c-.22829.35206-.55584.62363-.98265.81475-.41699.18106-.92312.27159-1.5187.27159s-1.11666-.10059-1.56327-.30176c-.44671-.21125-.79411-.49791-1.04225-.86003-.23823-.37217-.35733-.78961-.35733-1.25231c0-.72424.26304-1.30262.7891-1.73514.536-.44259,1.37467-.66388,2.51626-.66388h2.05459v-.1207c0-.56329-.16876-.99581-.50628-1.29757-.32755-.30178-.81888-.45265-1.47398-.45265-.4466,0-.88837.0704-1.32501.21123-.42681.14083-.78911.33696-1.08691.58844l-.72956-1.37302c.41689-.32189.91812-.56832,1.50373-.73932s1.20595-.2565,1.8612-.2565l.00001.00001Zm-.25322,6.88017c.46655,0,.8784-.10562,1.23587-.31685.36714-.22129.62519-.53312.77415-.93545v-.93547h-1.92073c-1.07194,0-1.60784.35709-1.60784,1.07126c0,.34199.13386.61357.40188.81475s.6403.30176,1.11666.30176h.00001Zm-10.69116.06065h-.86354l-3.42441-5.7033v6.91036h-1.8462v-10.56169h1.59309l4.13907,7.00089l4.06463-7.00089h1.59309l.01488,10.56169h-1.8313l-.0149-7.00089-3.42441,5.79383ZM109.33381,29.33985v15.15h-3.372v-1.962c-.57764.71189-1.32435,1.2678-2.172,1.617-.90563.36793-1.87555.55151-2.853.54-1.37977.02378-2.74245-.30785-3.957-.963-1.13745-.62625-2.07375-1.56255-2.7-2.7-1.30391-2.56373-1.30391-5.59627,0-8.16.6281-1.13606,1.56394-2.0719,2.7-2.7c1.21546-.65275,2.57751-.98423,3.957-.963.92501-.00857,1.84259.16578,2.7.513.8172.33509,1.54983.84741,2.145,1.5v-.762c0-.28643.11378-.56114.31633-.76367s.47724-.31633.76367-.31633l2.472-.03Zm-4.767,11.01c1.70241-1.9736,1.70241-4.8964,0-6.87-1.79985-1.74394-4.65915-1.74394-6.459,0-1.68467,1.98016-1.68467,4.88984,0,6.87.84101.87157,2.01145,1.34672,3.222,1.308c1.21374.03854,2.38799-.43377,3.237-1.302v-.006Zm17.94,3.324c-.4506.35546-.96927.61479-1.524.762-.61408.17233-1.2492.25816-1.887.255-1.41013.09088-2.79902-.37927-3.864-1.308-.9622-1.0234-1.45181-2.403-1.35-3.804v-13.59h2.469c.28643,0,.56114.11378.76367.31633s.31633.47724.31633.76367v2.379h4.047v2.853h-4.047v7.2c-.04376.61441.15433,1.2216.552,1.692.40613.41048.96838.62774,1.545.597.22613.00135.45196-.01672.675-.054.80958-.16952,1.6251.26156,1.941,1.026l.363.912Zm5.079.027c-1.20043-.63362-2.19844-1.59212-2.88-2.766-1.3796-2.49392-1.3796-5.52208,0-8.016.68541-1.16705,1.68279-2.11975,2.88-2.751c2.61457-1.32565,5.70443-1.32565,8.319,0c1.19702.63151,2.19433,1.58416,2.88,2.751c1.3796,2.49392,1.3796,5.52208,0,8.016-.68182,1.17368-1.67976,2.13211-2.88,2.766-2.61457,1.32565-5.70443,1.32565-8.319,0Zm7.392-3.369c1.70241-1.9736,1.70241-4.8964,0-6.87-1.79985-1.74394-4.65915-1.74394-6.459,0-1.68467,1.98016-1.68467,4.88984,0,6.87.84101.87157,2.01145,1.34672,3.222,1.308c1.21059.04404,2.38438-.42048,3.237-1.281v-.027Zm17.022-11.16v3.372c-.27077-.05406-.54592-.08318-.822-.087-1.19439-.06706-2.36247.36798-3.222,1.2-.83467.95959-1.25439,2.2112-1.167,3.48v7.353h-3.552v-15.15h2.298c.28643,0,.56113.11379.76367.31633s.31633.47724.31633.76367v1.134c1.014-1.588,2.809-2.382,5.385-2.382Zm-107.022,15.042c-.99952-.24447-1.95011-.65737-2.811-1.221l.621-1.233c.3744-.7399,1.2508-1.07278,2.022-.768.37389.15524.75654.28847,1.146.399.91807.26884,1.86939.4072,2.826.411c2.118,0,3.179-.557,3.183-1.671.01432-.51063-.31898-.96614-.81-1.107-.84397-.28199-1.7129-.4829-2.595-.6-1.03337-.14877-2.05419-.3744-3.054-.675-.77526-.24876-1.47221-.69547-2.022-1.296-.61143-.71083-.9214-1.63215-.864-2.568-.02956-1.38298.6493-2.68527,1.8-3.453c1.44674-.93234,3.1502-1.38576,4.869-1.296c1.05397.00022,2.10457.11896,3.132.354.90209.18897,1.76874.51902,2.568.978l-.675,1.296c-.363.73034-1.21602,1.07232-1.983.795-.9848-.3605-2.02631-.54137-3.075-.534-.81824-.04818-1.63519.11397-2.373.471-.48302.22293-.79719.70118-.81,1.233-.01041.54748.34149,1.03623.864,1.2.87464.31646,1.77934.54264,2.7.675c1.00825.15143,2.00395.37704,2.979.675.77042.2345,1.46702.66444,2.022,1.248.59601.69214.89656,1.59055.837,2.502.02092,1.37985-.67962,2.67062-1.848,3.405-1.50499.92728-3.25673,1.37412-5.022,1.281-1.22607-.00259-2.44614-.17112-3.627-.501Zm44.883-14.874v12.858c0,5.336-2.724,8.004-8.172,8.004-1.40084.00811-2.79608-.17765-4.146-.552-1.17835-.30549-2.28055-.85199-3.237-1.605l1.026-1.713c.30567-.49262.95204-.6455,1.446-.342.51805.29338,1.06493.53264,1.632.714.99571.32459,2.03673.48864,3.084.486c1.664,0,2.884-.378,3.66-1.134.84612-.94702,1.26781-2.19906,1.167-3.465v-.795c-.61114.66419-1.36796,1.17763-2.211,1.5-.91436.34924-1.88627.52327-2.865.513-1.35633.0185-2.69615-.29893-3.9-.924-1.14224-.59206-2.09694-1.49066-2.757-2.595-.68212-1.15978-1.02996-2.48573-1.005-3.831-.02691-1.34077.32116-2.66242,1.005-3.816.65985-1.09557,1.61266-1.98501,2.751-2.568c1.20751-.61258,2.54617-.9215,3.9-.9c1.02537-.01399,2.04386.16934,3,.54.88145.34534,1.65934.91145,2.259,1.644v-.936c0-.28643.11379-.56114.31633-.76367s.47724-.31633.76367-.31633l2.283-.003Zm-4.782,10.263c.86632-.80774,1.34014-1.95125,1.299-3.135.03647-1.17094-.43625-2.30022-1.296-3.096-1.9293-1.58787-4.7127-1.58787-6.642,0-.85642.7974-1.32577,1.92647-1.287,3.096-.04421,1.18189.4251,2.3251,1.287,3.135c1.92186,1.60535,4.71714,1.60535,6.639,0Zm-12.057-10.278l-5.892,13.743c-.36888.86087-1.21443,1.41985-2.151,1.422h-1.902l5.763-13.404.3-.675c.28294-.65223.92704-1.07338,1.638-1.071l2.244-.015Zm-10.785,13.263l-5.889-13.236h2.511c.71819-.00121,1.36666.42953,1.644,1.092l3.492,8.046-1.758,4.098Z')!important", "display": "inline!important", "fill": "rgb(255, 255, 255)!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "none!important", "opacity": "0.8!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "1px!important", "transform": "none!important", "transform-origin": "0px 0px!important", "visibility": "visible!important" }
-          }),
-          createBaseVNode("g", {
-            id: "eExyZTGsjq579",
-            transform: "matrix(.3 0 0 0.3-18.12243-25.905895)",
-            opacity: "0.8",
-            mask: "url(#eExyZTGsjq581)",
-            style: { "display": "inline!important", "fill": "rgb(0, 0, 0)!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "url(#eExyZTGsjq581)!important", "opacity": "0.8!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "1px!important", "transform": "matrix(0.3, 0, 0, 0.3, -18.12243, -25.905895)!important", "transform-origin": "0px 0px!important", "visibility": "visible!important" }
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq580",
-              d: "M129.5,243.58426c-8.76,2.18-20.08,1.79-37.33-19.63-2.35828-2.9281-4.38181-6.36293-5.93416-10.02849c3.00814.97918,6.21933,1.50849,9.55416,1.50849c17.03246,0,30.84-13.80754,30.84-30.84c0-5.42003-1.39819-10.5135-3.85355-14.93939c22.54068-3.14789,48.24701-1.18662,56.01355,6.19939c12.32,11.73-14.11,59.03-49.29,67.73Z",
-              fill: "#fff",
-              style: { "d": "path('M129.5,243.58426c-8.76,2.18-20.08,1.79-37.33-19.63-2.35828-2.9281-4.38181-6.36293-5.93416-10.02849c3.00814.97918,6.21933,1.50849,9.55416,1.50849c17.03246,0,30.84-13.80754,30.84-30.84c0-5.42003-1.39819-10.5135-3.85355-14.93939c22.54068-3.14789,48.24701-1.18662,56.01355,6.19939c12.32,11.73-14.11,59.03-49.29,67.73Z')!important", "display": "inline!important", "fill": "rgb(255, 255, 255)!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "none!important", "opacity": "1!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "1px!important", "transform": "none!important", "transform-origin": "0px 0px!important", "visibility": "visible!important" }
-            }),
-            createBaseVNode("mask", {
-              id: "eExyZTGsjq581",
-              "mask-type": "alpha",
-              x: "-150%",
-              y: "-150%",
-              height: "400%",
-              width: "400%",
-              style: { "display": "inline!important", "height": "400%!important", "fill": "rgb(0, 0, 0)!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "none!important", "opacity": "1!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "1px!important", "transform": "none!important", "transform-origin": "0px 0px!important", "visibility": "visible!important", "width": "400%!important", "x": "-150%!important", "y": "-150%!important" }
-            }, [
-              createBaseVNode("g", {
-                id: "eExyZTGsjq582_tr",
-                transform: "translate(135.33781,207.03926) rotate(720)",
-                style: { "display": "inline!important", "fill": "rgb(0, 0, 0)!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "none!important", "opacity": "1!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "1px!important", "transform-origin": "0px 0px!important", "visibility": "visible!important" }
-              }, [
-                createBaseVNode("path", {
-                  id: "eExyZTGsjq582",
-                  d: "M78.37454,207.03926c0-31.45994,25.50332-56.96327,56.96327-56.96327s56.96327,25.50332,56.96327,56.96327-25.50332,56.96327-56.96327,56.96327-56.96327-25.50332-56.96327-56.96327Zm89.23546-4.715c-.16775-.93858-1.05962-1.56734-2-1.41h-.06c-4.15414.71597-8.30501-1.28258-10.33588-4.97651s-1.49439-8.26953,1.33588-11.39349c.33036-.3301.51598-.77798.51598-1.245s-.18561-.9149-.51598-1.245l-.11-.1c-2.70671-2.31865-5.78705-4.16144-9.11-5.45-.43613-.17299-.92328-.16468-1.35326.02308s-.76719.53944-.93674.97692v.06c-1.40364,3.98681-5.18789,6.63916-9.41438,6.59848s-7.95898-2.76539-9.28562-6.77848c-.13404-.44903-.44162-.82607-.85458-1.04757s-.8972-.26916-1.34542-.13243h-.11c-3.26392,1.21388-6.31249,2.94242-9.03,5.12-.37331.28196-.619.70095-.6828,1.16441s.05956.93325.3428,1.30559l.1.12c2.68294,3.2243,3.03751,7.79124.8844,11.39101s-6.34454,5.44763-10.4544,4.60899c-.45624-.10445-.9353-.02286-1.33126.22672s-.67619.6466-.77874,1.10328v.09c-.55386,3.43784-.55386,6.94217,0,10.38.06433.46505.31181.88512.68739,1.16681s.84815.40164,1.31261.33319h.11c4.15414-.71597,8.30501,1.28258,10.33588,4.97651s1.49439,8.26953-1.33588,11.39349c-.33036.3301-.51598.77798-.51598,1.245s.18561.9149.51598,1.245l.11.1c2.70914,2.30768,5.7893,4.14023,9.11,5.42.43613.17299.92328.16468,1.35326-.02308s.76719-.53944.93674-.97692v-.06c1.40815-3.97311,5.18194-6.61524,9.39704-6.57914s7.94308,2.7425,9.28296,6.73914c.13404.44903.44162.82607.85458,1.04757s.8972.26916,1.34542.13243h.11c3.30375-1.22537,6.38706-2.97809,9.13-5.19.37164-.28659.61343-.70974.67164-1.17542s-.07198-.93533-.36164-1.30458l-.1-.12c-2.83001-3.19588-3.28744-7.84789-1.13412-11.53378s6.43037-5.57199,10.60412-4.67622c.93041.23341,1.87421-.33019,2.11-1.26v-.09c.5347-3.37898.5347-6.82102,0-10.2Zm-41.67,4.69c0-5.197,4.213-9.41,9.41-9.41s9.41,4.213,9.41,9.41-4.213,9.41-9.41,9.41-9.41-4.213-9.41-9.41Z",
-                  transform: "matrix(1 0 0 1-135.33781-207.03926)",
-                  fill: "#fff",
-                  "stroke-width": "0",
-                  style: { "d": "path('M78.37454,207.03926c0-31.45994,25.50332-56.96327,56.96327-56.96327s56.96327,25.50332,56.96327,56.96327-25.50332,56.96327-56.96327,56.96327-56.96327-25.50332-56.96327-56.96327Zm89.23546-4.715c-.16775-.93858-1.05962-1.56734-2-1.41h-.06c-4.15414.71597-8.30501-1.28258-10.33588-4.97651s-1.49439-8.26953,1.33588-11.39349c.33036-.3301.51598-.77798.51598-1.245s-.18561-.9149-.51598-1.245l-.11-.1c-2.70671-2.31865-5.78705-4.16144-9.11-5.45-.43613-.17299-.92328-.16468-1.35326.02308s-.76719.53944-.93674.97692v.06c-1.40364,3.98681-5.18789,6.63916-9.41438,6.59848s-7.95898-2.76539-9.28562-6.77848c-.13404-.44903-.44162-.82607-.85458-1.04757s-.8972-.26916-1.34542-.13243h-.11c-3.26392,1.21388-6.31249,2.94242-9.03,5.12-.37331.28196-.619.70095-.6828,1.16441s.05956.93325.3428,1.30559l.1.12c2.68294,3.2243,3.03751,7.79124.8844,11.39101s-6.34454,5.44763-10.4544,4.60899c-.45624-.10445-.9353-.02286-1.33126.22672s-.67619.6466-.77874,1.10328v.09c-.55386,3.43784-.55386,6.94217,0,10.38.06433.46505.31181.88512.68739,1.16681s.84815.40164,1.31261.33319h.11c4.15414-.71597,8.30501,1.28258,10.33588,4.97651s1.49439,8.26953-1.33588,11.39349c-.33036.3301-.51598.77798-.51598,1.245s.18561.9149.51598,1.245l.11.1c2.70914,2.30768,5.7893,4.14023,9.11,5.42.43613.17299.92328.16468,1.35326-.02308s.76719-.53944.93674-.97692v-.06c1.40815-3.97311,5.18194-6.61524,9.39704-6.57914s7.94308,2.7425,9.28296,6.73914c.13404.44903.44162.82607.85458,1.04757s.8972.26916,1.34542.13243h.11c3.30375-1.22537,6.38706-2.97809,9.13-5.19.37164-.28659.61343-.70974.67164-1.17542s-.07198-.93533-.36164-1.30458l-.1-.12c-2.83001-3.19588-3.28744-7.84789-1.13412-11.53378s6.43037-5.57199,10.60412-4.67622c.93041.23341,1.87421-.33019,2.11-1.26v-.09c.5347-3.37898.5347-6.82102,0-10.2Zm-41.67,4.69c0-5.197,4.213-9.41,9.41-9.41s9.41,4.213,9.41,9.41-4.213,9.41-9.41,9.41-9.41-4.213-9.41-9.41Z')!important", "display": "inline!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "none!important", "opacity": "1!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "0px!important", "transform": "matrix(1, 0, 0, 1, -135.33781, -207.03926)!important", "transform-origin": "0px 0px!important", "visibility": "visible!important" }
-                })
-              ])
-            ])
-          ]),
-          createBaseVNode("g", {
-            id: "eExyZTGsjq583_tr",
-            transform: "translate(11.12,29.9) rotate(-720)",
-            style: { "display": "inline!important", "fill": "rgb(0, 0, 0)!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "none!important", "opacity": "1!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "1px!important", "transform-origin": "0px 0px!important", "visibility": "visible!important" }
-          }, [
-            createBaseVNode("path", {
-              id: "eExyZTGsjq583",
-              d: "M116.33,114.77l-3.64-2.18c-1.023263-.593162-1.652267-1.687247-1.65-2.87v-2c-.002267-1.182753.626737-2.276838,1.65-2.87l3.64-2.18c.762973-.435835,1.321342-1.157154,1.552062-2.005003s.114855-1.752643-.322062-2.514997v0l-1.74-3c-.935215-1.566004-2.961067-2.080293-4.53-1.15v0l-3.68,2.18c-1.024118.591275-2.285882.591275-3.31,0l-1.7-1c-1.023263-.593162-1.652267-1.687247-1.65-2.87v-4.38c0-.877867-.348731-1.719778-.969477-2.340523s-1.462656-.969477-2.340523-.969477h-3.47c-.877867,0-1.719778.348731-2.340523.969477s-.969477,1.462656-.969477,2.340523s0,.06,0,.09v4.35c.002267,1.182753-.626737,2.276838-1.65,2.87l-1.68,1c-1.024118.591275-2.285882.591275-3.31,0L80.56,94c-.767143-.448916-1.682599-.570435-2.540292-.337203s-1.585543.801616-2.019708,1.577203v0l-1.74,3c-.443418.7584-.567152,1.661967-.343945,2.511654s.775044,1.575787,1.533945,2.018346v0L79.1,105c1.023263.593162,1.652267,1.687247,1.65,2.87v2c.002267,1.182753-.626737,2.276838-1.65,2.87l-3.61,2.18c-1.578036.917936-2.114924,2.940216-1.2,4.52v0l1.74,3c.917936,1.578036,2.940216,2.114924,4.52,1.2v0l3.66-2.18c1.024118-.591275,2.285882-.591275,3.31,0l1.68,1c1.023263.593162,1.652267,1.687247,1.65,2.87v3.67c0,.877867.348731,1.719778.969477,2.340523s1.462656.969477,2.340523.969477h3.46c.877867,0,1.719778-.348731,2.340523-.969477s.969477-1.462656.969477-2.340523v0-3.77c-.002267-1.182753.626737-2.276838,1.65-2.87l1.7-1c1.024118-.591275,2.285882-.591275,3.31,0l3.66,2.18c1.5824.913239,3.605483.371662,4.52-1.21v0l1.74-3c.938839-1.568495.428452-3.601089-1.14-4.54Zm-20.49.91c-3.865993,0-7-3.134007-7-7s3.134007-7,7-7s7,3.134007,7,7v0c0,3.865993-3.134007,7-7,7v0Z",
-              transform: "matrix(.3 0 0 0.3-28.770844-32.5395)",
-              opacity: "0.8",
-              fill: "#fff",
-              style: { "d": "path('M116.33,114.77l-3.64-2.18c-1.023263-.593162-1.652267-1.687247-1.65-2.87v-2c-.002267-1.182753.626737-2.276838,1.65-2.87l3.64-2.18c.762973-.435835,1.321342-1.157154,1.552062-2.005003s.114855-1.752643-.322062-2.514997v0l-1.74-3c-.935215-1.566004-2.961067-2.080293-4.53-1.15v0l-3.68,2.18c-1.024118.591275-2.285882.591275-3.31,0l-1.7-1c-1.023263-.593162-1.652267-1.687247-1.65-2.87v-4.38c0-.877867-.348731-1.719778-.969477-2.340523s-1.462656-.969477-2.340523-.969477h-3.47c-.877867,0-1.719778.348731-2.340523.969477s-.969477,1.462656-.969477,2.340523s0,.06,0,.09v4.35c.002267,1.182753-.626737,2.276838-1.65,2.87l-1.68,1c-1.024118.591275-2.285882.591275-3.31,0L80.56,94c-.767143-.448916-1.682599-.570435-2.540292-.337203s-1.585543.801616-2.019708,1.577203v0l-1.74,3c-.443418.7584-.567152,1.661967-.343945,2.511654s.775044,1.575787,1.533945,2.018346v0L79.1,105c1.023263.593162,1.652267,1.687247,1.65,2.87v2c.002267,1.182753-.626737,2.276838-1.65,2.87l-3.61,2.18c-1.578036.917936-2.114924,2.940216-1.2,4.52v0l1.74,3c.917936,1.578036,2.940216,2.114924,4.52,1.2v0l3.66-2.18c1.024118-.591275,2.285882-.591275,3.31,0l1.68,1c1.023263.593162,1.652267,1.687247,1.65,2.87v3.67c0,.877867.348731,1.719778.969477,2.340523s1.462656.969477,2.340523.969477h3.46c.877867,0,1.719778-.348731,2.340523-.969477s.969477-1.462656.969477-2.340523v0-3.77c-.002267-1.182753.626737-2.276838,1.65-2.87l1.7-1c1.024118-.591275,2.285882-.591275,3.31,0l3.66,2.18c1.5824.913239,3.605483.371662,4.52-1.21v0l1.74-3c.938839-1.568495.428452-3.601089-1.14-4.54Zm-20.49.91c-3.865993,0-7-3.134007-7-7s3.134007-7,7-7s7,3.134007,7,7v0c0,3.865993-3.134007,7-7,7v0Z')!important", "display": "inline!important", "fill": "rgb(255, 255, 255)!important", "fill-opacity": "1!important", "filter": "none!important", "mask": "none!important", "opacity": "0.8!important", "stroke": "none!important", "stroke-opacity": "1!important", "stroke-width": "1px!important", "transform": "matrix(0.3, 0, 0, 0.3, -28.770844, -32.5395)!important", "transform-origin": "0px 0px!important", "visibility": "visible!important" }
-            })
-          ])
-        ])
-      ])
-    ], -1)
-  ])]);
+      createBaseVNode("img", { class: "ic-loader-wordmark", src: "/webcruise-wordmark.svg", alt: "WebCruise" })
+    ])
+  ]);
 }
 const __nuxt_component_0$3 = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$9], ["__scopeId", "data-v-99045bec"]]);
 const _hoisted_1$4 = { class: "relative w-full h-full" };
@@ -27105,7 +26435,7 @@ function requireHowler() {
 var howlerExports = requireHowler();
 const ON = 7;
 const OFF = 1.8;
-const STORAGE_KEY = "infracorp_audio";
+const STORAGE_KEY = "webcruise_audio";
 function wave(amplitude, phase) {
   let d = "";
   for (let x = 4; x <= 26; x += 0.25) {
@@ -27193,11 +26523,11 @@ function _sfc_render$8(_ctx, _cache, $props, $setup, $data, $options) {
 }
 const __nuxt_component_2$2 = /* @__PURE__ */ _export_sfc(_sfc_main$9, [["render", _sfc_render$8], ["__scopeId", "data-v-c2babd13"]]);
 const horizons = [
-  { id: "manthica", name: "Manthica", copy: "homeManthica", site: "manthica" },
-  { id: "adiabat", name: "Adiabat", copy: "homeAdiabat", path: "/adiabat" },
-  { id: "spaceit", name: "Space IT", copy: "homeSpaceIT", path: "/spaceit" },
-  { id: "mantle", name: "Mantle", copy: "homeMantle", path: "/mantle" },
-  { id: "riviera", name: "Riviera", copy: "homeRiviera", path: "/riviera" }
+  { id: "manthica", name: "Website Design & Development", copy: "homeManthica", path: "/services/website-design/" },
+  { id: "adiabat", name: "E-commerce Development", copy: "homeAdiabat", path: "/services/ecommerce/" },
+  { id: "spaceit", name: "Web Applications", copy: "homeSpaceIT", path: "/services/web-applications/" },
+  { id: "mantle", name: "Integrations & Automation", copy: "homeMantle", path: "/services/integrations/" },
+  { id: "riviera", name: "Launch & Ongoing Support", copy: "homeRiviera", path: "/services/ongoing-support/" }
 ];
 const _imports_0$1 = publicAssetsURL("/webcruise-wordmark.svg");
 const _sfc_main$8 = {
@@ -27213,11 +26543,11 @@ const _sfc_main$8 = {
       highlight: { top: 0, height: 0, visible: false },
       links: [
         ["Home", "#home"],
-        ["Horizons", "#horizons"],
+        ["Services", "#horizons"],
         ["Our Approach", "#from-visions-to-lasting-value"],
         ["Team", "#people"],
         //['Insights','#news'],
-        ["Contacts & Partnerships", "#contacts"]
+        ["Contact", "#contacts"]
       ]
     };
   },
@@ -27281,7 +26611,6 @@ const _sfc_main$8 = {
       this.$scrollTo(document.querySelector(url));
     },
     // on the group homepage links scroll to their section, elsewhere they load it at /#section
-    // (full page loads: each page runs its own render loop; on manthica.com / is the Manthica page)
     navigate(e, url) {
       if ((this._.provides[PageRouteSymbol] || this.$route).name == "index") {
         e.preventDefault();
@@ -27308,7 +26637,6 @@ const _hoisted_9 = {
 function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_GradualBlur = __nuxt_component_0$2;
   const _component_ClientOnly = __nuxt_component_0$1;
-  const _component_SoundToggle = __nuxt_component_2$2;
   return openBlock(), createElementBlock("header", {
     onWheel: _cache[9] || (_cache[9] = (...args) => $options.handleScrolls && $options.handleScrolls(...args)),
     onTouchstart: _cache[10] || (_cache[10] = (...args) => $options.handleScrolls && $options.handleScrolls(...args)),
@@ -27333,7 +26661,7 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
     createBaseVNode("a", {
       "data-anim": "0",
       onClick: _cache[0] || (_cache[0] = ($event) => $options.navigate($event, "#home")),
-      href: _ctx.$siteUrl("infracorp", "/")
+      href: _ctx.$siteUrl("webcruise", "/")
     }, [..._cache[12] || (_cache[12] = [
       createBaseVNode("img", {
         loading: "lazy",
@@ -27382,7 +26710,7 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
                           (openBlock(true), createElementBlock(Fragment, null, renderList($data.horizons, (horizon, index3) => {
                             return openBlock(), createElementBlock("a", {
                               key: horizon.id,
-                              href: _ctx.$siteUrl(horizon.site || "infracorp", horizon.path || "/"),
+                              href: _ctx.$siteUrl(horizon.site || "webcruise", horizon.path || "/"),
                               style: normalizeStyle({ "--i": index3 }),
                               onMouseenter: _cache[2] || (_cache[2] = (...args) => $options.highlightItem && $options.highlightItem(...args))
                             }, [
@@ -27398,7 +26726,7 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
               ], 42, _hoisted_2$1)) : (openBlock(), createElementBlock("a", {
                 key: 1,
                 "data-anim": index2 + 1,
-                href: _ctx.$siteUrl("infracorp", "/" + link[1]),
+                href: _ctx.$siteUrl("webcruise", "/" + link[1]),
                 onClickCapture: withModifiers(($event) => $options.navigate($event, link[1]), ["stop"]),
                 class: "ic-nav-link"
               }, toDisplayString(link[0]), 41, _hoisted_7))
@@ -27411,13 +26739,12 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
     createVNode(Transition, null, {
       default: withCtx(() => [
         $data.ss_open == false ? (openBlock(), createElementBlock("div", _hoisted_8, [
-          createVNode(_component_SoundToggle, { "data-anim": "6" }),
           createBaseVNode("p", _hoisted_9, [..._cache[14] || (_cache[14] = [
-            createTextVNode("100", -1),
+            createTextVNode("Design", -1),
             createBaseVNode("br", null, null, -1),
-            createTextVNode(" Years", -1),
+            createTextVNode(" Build", -1),
             createBaseVNode("br", null, null, -1),
-            createTextVNode(" Forward", -1)
+            createTextVNode(" Support", -1)
           ])], 512)
         ])) : createCommentVNode("", true)
       ]),
@@ -27967,7 +27294,6 @@ const _sfc_main$5 = {
     return {
       loader: true,
       loadershown: 0,
-      // dev: switch between infracorp.global and manthica.com (lib/sites.js)
       simulator: false
     };
   },
@@ -28091,11 +27417,11 @@ const _sfc_main$4 = {
       ss_open: false,
       links: [
         ["Home", "#home"],
-        ["Horizons", "#horizons"],
+        ["Services", "#horizons"],
         ["Our Approach", "#from-visions-to-lasting-value"],
         ["Team", "#people"],
         //['Insights','#news'],
-        ["Contacts & Partnerships", "#contacts"]
+        ["Contact", "#contacts"]
       ]
     };
   },
@@ -28149,7 +27475,6 @@ const _hoisted_4 = {
 function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
   const _component_GradualBlur = __nuxt_component_0$2;
   const _component_ClientOnly = __nuxt_component_0$1;
-  const _component_SoundToggle = __nuxt_component_2$2;
   return openBlock(), createElementBlock("header", {
     onWheel: _cache[3] || (_cache[3] = (...args) => $options.handleScrolls && $options.handleScrolls(...args)),
     onTouchstart: _cache[4] || (_cache[4] = (...args) => $options.handleScrolls && $options.handleScrolls(...args)),
@@ -28174,7 +27499,7 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
     createBaseVNode("a", {
       "data-anim": "0",
       onClick: _cache[0] || (_cache[0] = ($event) => $options.scrollTo("#home")),
-      href: _ctx.$siteUrl("infracorp", "/")
+      href: _ctx.$siteUrl("webcruise", "/")
     }, [..._cache[6] || (_cache[6] = [
       createBaseVNode("img", {
         loading: "lazy",
@@ -28192,7 +27517,7 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
           (openBlock(true), createElementBlock(Fragment, null, renderList($data.links, (link, index2) => {
             return openBlock(), createElementBlock("a", {
               "data-anim": index2 + 1,
-              href: _ctx.$siteUrl("infracorp", "/" + link[1]),
+              href: _ctx.$siteUrl("webcruise", "/" + link[1]),
               class: "ic-nav-link"
             }, toDisplayString(link[0]), 9, _hoisted_2);
           }), 256))
@@ -28203,13 +27528,12 @@ function _sfc_render$3(_ctx, _cache, $props, $setup, $data, $options) {
     createVNode(Transition, null, {
       default: withCtx(() => [
         $data.ss_open == false ? (openBlock(), createElementBlock("div", _hoisted_3, [
-          createVNode(_component_SoundToggle, { "data-anim": "6" }),
           createBaseVNode("p", _hoisted_4, [..._cache[7] || (_cache[7] = [
-            createTextVNode("100", -1),
+            createTextVNode("Design", -1),
             createBaseVNode("br", null, null, -1),
-            createTextVNode(" Years", -1),
+            createTextVNode(" Build", -1),
             createBaseVNode("br", null, null, -1),
-            createTextVNode(" Forward", -1)
+            createTextVNode(" Support", -1)
           ])], 512)
         ])) : createCommentVNode("", true)
       ]),
@@ -28275,12 +27599,6 @@ const _sfc_main$3 = {
           window.timeref.value = e.lerpedTimecode;
         }
       });
-      new howlerExports.Howl({
-        src: "/bg_infracorp.ogg",
-        volume: 0.3,
-        loop: true,
-        autoplay: true
-      });
     }
   }
 };
@@ -28339,7 +27657,6 @@ const _sfc_main$1 = {
     return {
       loader: true,
       loadershown: 0,
-      // dev: switch between infracorp.global and manthica.com (lib/sites.js)
       simulator: false
     };
   },
