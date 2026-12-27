@@ -4,6 +4,8 @@ import { h as homeState } from "./VTeJSu5T.js";
 import { g as getReactivePropertyAsync } from "./DgMwaBu5.js";
 import { M as Motion } from "./_q0Xs_GV.js";
 import { _ as __nuxt_component_1$1 } from "./JSYmDBwJ.js";
+const clampProjectProgress = (value) => Math.max(0, Math.min(1, value));
+const projectCircleHandoff = (timecode) => clampProjectProgress((timecode - 3.72) / 0.28);
 const _sfc_main$b = {
   name: "Blink",
   components: {
@@ -19,6 +21,10 @@ const _sfc_main$b = {
   methods: {
     loadedCallback() {
       this.$lenisEmitter.emit("loaded");
+      const scrollTimecode = 1 + document.getElementById("__nuxt").scrollTop / window.innerHeight;
+      this.$refs.render?.dispatchEvent("project-circle-handoff", {
+        opacity: 1 - projectCircleHandoff(scrollTimecode)
+      });
     },
     handleTimecodeEditor(v) {
       this.$lenisEmitter.emit("timecode", v);
@@ -40,9 +46,15 @@ const _sfc_main$b = {
           });
         }
       });
+      let previousEarthOpacity = 1;
       this.$lenisEmitter.on("currenTime", (e) => {
         if (!window.location.href.includes("?no-worker")) {
           window.timeref.value = e.lerpedTimecode;
+        }
+        const opacity = 1 - projectCircleHandoff(e.scrollTimecode);
+        if (opacity !== previousEarthOpacity && this.$refs.render) {
+          this.$refs.render.dispatchEvent("project-circle-handoff", { opacity });
+          previousEarthOpacity = opacity;
         }
       });
     }
@@ -222,7 +234,6 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
   }, null, 2);
 }
 const __nuxt_component_2 = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$7], ["__scopeId", "data-v-458c9b24"]]);
-const clampProjectProgress = (value) => Math.max(0, Math.min(1, value));
 const projectCardPositions = [
   [-1, -0.5], [0, -0.5], [1, -0.5], [-0.5, 0.5], [0.5, 0.5]
 ];
@@ -231,22 +242,25 @@ const _sfc_main$7 = {
     return {
       settingsProperty: void 0,
       timeref: void 0,
-      projectTimecode: 0
+      projectTimecode: 0,
+      skipProjectDeck: false
     };
   },
   computed: {
     projectCardProgress() {
-      const progress = clampProjectProgress((this.projectTimecode - 4.04) / 1.48);
-      return progress ** 3 * (progress * (6 * progress - 15) + 10);
+      const progress = clampProjectProgress((this.projectTimecode - 4) / 1.52);
+      return progress + progress ** 2 * (1 - progress);
     },
     projectDeckOpacity() {
-      return clampProjectProgress((this.projectTimecode - 3.85) / 0.15)
-        * clampProjectProgress((6.48 - this.projectTimecode) / 0.76);
+      if (this.skipProjectDeck) return 0;
+      const exit = clampProjectProgress((this.projectTimecode - 5.72) / 0.76);
+      return projectCircleHandoff(this.projectTimecode) * (1 - exit * exit * (3 - 2 * exit));
     }
   },
   methods: {
-    updateProjectTimecode({ scrollTimecode }) {
+    updateProjectTimecode({ scrollTimecode, skipProjectDeck }) {
       this.projectTimecode = scrollTimecode;
+      this.skipProjectDeck = skipProjectDeck;
     },
     scrollToProject(id) {
       this.$scrollTo(document.getElementById(id));
@@ -309,7 +323,8 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
       style: normalizeStyle({
         "--progress": $data.settingsProperty.ovfhProgress,
         "--y": $data.settingsProperty.ovfhY,
-        "--opacity": $data.settingsProperty.ovfhOpacity * (1 - clampProjectProgress(progress * 2.4))
+        "--opacity": $options.skipProjectDeck ? 0
+          : $data.settingsProperty.ovfhOpacity * (1 - clampProjectProgress(progress * 2.4))
       })
     }, [
       createBaseVNode("h1", {

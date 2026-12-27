@@ -27,15 +27,11 @@
   pointer-events: none;
 }
 
-.project-deck::before,
-.project-deck::after {
+.project-deck::before {
   content: "";
   position: absolute;
   z-index: -1;
   transform: translate(-50%, -50%);
-}
-
-.project-deck::before {
   width: min(94vw, 1120px);
   height: 66dvh;
   background:
@@ -44,14 +40,6 @@
     radial-gradient(ellipse, #073847d9 0%, #082b40ba 39%, transparent 72%);
   mask-image: radial-gradient(ellipse closest-side, #000 76%, transparent);
   opacity: var(--deck-progress);
-}
-
-.project-deck::after {
-  top: calc(-1 * var(--deck-travel) * var(--deck-progress));
-  width: calc(var(--circle-step) * 6.2);
-  height: calc(var(--circle) * 2.8);
-  background: radial-gradient(ellipse closest-side, #0b3140 64%, transparent);
-  opacity: min(0.94, calc(var(--deck-progress) * 4));
 }
 
 .project-deck__card {
@@ -98,7 +86,8 @@
     inset 0 -8px 14px #00182773,
     0 0 12px color-mix(in srgb, var(--accent) 36%, transparent);
   transform: rotateY(calc(var(--tilt) * var(--deck-progress)));
-  transition: transform 380ms cubic-bezier(.2, .66, .25, 1), border-color 380ms ease, box-shadow 380ms ease;
+  transition: translate 280ms cubic-bezier(.2, .66, .25, 1), scale 280ms cubic-bezier(.2, .66, .25, 1),
+    border-color 280ms ease, box-shadow 280ms ease;
 }
 
 /* The offset glass body and curved highlights give each face a raised bevel. */
@@ -117,7 +106,7 @@
   background: linear-gradient(145deg, #97f6f651, #10597b38 45%, #031b2e9a);
   box-shadow: 0 8px 18px #021b2a70, inset 0 -2px 5px #84dbf18c;
   transform: rotateY(calc(var(--tilt) * var(--deck-progress))) translateZ(-15px);
-  transition: transform 380ms cubic-bezier(.2, .66, .25, 1);
+  transition: translate 280ms cubic-bezier(.2, .66, .25, 1);
 }
 
 .project-deck__face::before {
@@ -208,11 +197,12 @@
   .project-deck--ready .project-deck__card:is(:hover, :focus-visible) .project-deck__face {
     border-color: var(--accent);
     box-shadow: inset 0 2px 8px #e4ffff94, 0 17px 32px #031c2d88, 0 0 22px color-mix(in srgb, var(--accent) 52%, transparent);
-    transform: translateY(-9px) rotateY(calc(var(--tilt) * .45)) translateZ(16px);
+    translate: 0 -9px 16px;
+    scale: 1.035;
   }
 
   .project-deck--ready .project-deck__card:is(:hover, :focus-visible)::before {
-    transform: translateY(-6px) rotateY(calc(var(--tilt) * .45)) translateZ(-10px);
+    translate: 0 -6px;
   }
 
   .project-deck--ready .project-deck__card:is(:hover, :focus-visible) .project-deck__art {

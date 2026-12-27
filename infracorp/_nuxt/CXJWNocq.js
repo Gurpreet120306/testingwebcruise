@@ -16768,6 +16768,7 @@ let scroll = {
   isScrolling: false,
   snapping: false,
   wasntSnapping: true,
+  skipProjectDeck: false,
   // when the wheel last reached the edge of a free section
   edgeAt: 0
 };
@@ -16823,7 +16824,7 @@ function scrollTiming(position, viewportHeight = window.innerHeight) {
       lerpedTimecode = from + (to - from) * (scrollTimecode - start) / (end - start);
     }
   }
-  return { lerpedTimecode, scrollTimecode };
+  return { lerpedTimecode, scrollTimecode, skipProjectDeck: scroll.skipProjectDeck };
 }
 let mostVisibleAt = (elementsArray, viewportTop) => {
   return elementsArray.reduce((mostProminent, e) => {
@@ -16839,9 +16840,9 @@ let mostVisibleAt = (elementsArray, viewportTop) => {
     return mostProminent;
   }, null);
 };
-let lastScroll = performance.now();
+let lastScroll = -Infinity;
 let scrollHandler = (delta, isTouchEnd = false, isIntentional = true) => {
-  if (scroll.enabled == false) {
+  if (!scroll.enabled || !delta) {
     return;
   }
   if (touchState.isTouch && touchState.snapped) {
@@ -16859,7 +16860,7 @@ let scrollHandler = (delta, isTouchEnd = false, isIntentional = true) => {
   let currentviewportitem = mostVisibleAt(elementsArray, scroll.target);
   let currentviewportindex = elementsArray.findIndex((v) => v.element == currentviewportitem.element);
   if (currentviewportitem.element.snap != false || scroll.wasntSnapping) {
-    if (performance.now() < lastScroll + 800) {
+    if (performance.now() < lastScroll + 460) {
       return;
     }
   }
@@ -16867,6 +16868,7 @@ let scrollHandler = (delta, isTouchEnd = false, isIntentional = true) => {
     return;
   }
   lastScroll = performance.now();
+  scroll.skipProjectDeck = false;
   delta = Math.min(200, Math.abs(delta)) * Math.sign(delta);
   let snapping = true;
   if (currentviewportitem.element.snap == false) {
@@ -16882,7 +16884,7 @@ let scrollHandler = (delta, isTouchEnd = false, isIntentional = true) => {
     let end = Math.max(top, top + currentviewportitem.rect.height - innerHeight);
     let edge = delta > 0 ? end : top;
     let atEdge = Math.abs(scroll.target - edge) < 1;
-    let fresh = touchState.isTouch ? !touchState.clamped : isIntentional && performance.now() > scroll.edgeAt + 400;
+    let fresh = touchState.isTouch ? !touchState.clamped : isIntentional && performance.now() > scroll.edgeAt + 220;
     let neighbour = currentviewportindex + Math.sign(delta) >= 0 && currentviewportindex + Math.sign(delta) < elementsArray.length;
     if (atEdge && fresh && neighbour) {
       snapping = true;
@@ -16930,18 +16932,19 @@ let resetScroll = () => {
 };
 let previoustime = performance.now();
 let previousScroll = scroll.current;
+const reducedScrollMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 window.emitter.addEventListener("tick", (e) => {
   let time = e.time;
-  let delta = (time - previoustime) / 1e3;
+  let delta = Math.min(0.05, Math.max(0.001, (time - previoustime) / 1e3));
   previoustime = time;
   if (scroll.current != scroll.target) {
-    if (scroll.dragging) {
+    if (scroll.dragging || reducedScrollMotion.matches) {
       scroll.current = scroll.target;
       if (scroll.__damp) {
         scroll.__damp.velocity_current = 0;
       }
     } else {
-      damp(scroll, "current", scroll.target, scroll.snapping ? 0.3 : touchState.isTouch ? 0.05 : 0.16, delta, void 0, void 0, 1e-5);
+      damp(scroll, "current", scroll.target, scroll.snapping ? 0.23 : touchState.isTouch ? 0.05 : 0.13, delta, void 0, void 0, 0.01);
     }
     scroll.current = Math.max(scroll.current, 0);
     scroll.velocity = (scroll.current - previousScroll) / delta;
@@ -16955,7 +16958,8 @@ window.emitter.addEventListener("tick", (e) => {
 });
 window.addEventListener("wheel", (e) => {
   const isIntentional = lethargy.check(e);
-  scrollHandler(e.deltaY, false, isIntentional);
+  const wheelUnit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
+  scrollHandler(e.deltaY * wheelUnit, false, isIntentional);
 }, { passive: true, capture: true });
 const onTouchStart = (event) => {
   const { clientX, clientY } = event.targetTouches ? event.targetTouches[0] : event;
@@ -17075,6 +17079,7 @@ function dragTo(y) {
     return;
   }
   scroll.dragging = true;
+  scroll.skipProjectDeck = false;
   scroll.snapping = false;
   scroll.target = Math.min(Math.max(y, 0), wrapper.scrollHeight - wrapper.clientHeight);
   scroll.isScrolling = true;
@@ -17103,8 +17108,10 @@ function dragEnd() {
 }
 function scrollToElement(e) {
   if (e) {
-    scroll.target = scroll.current + e.getBoundingClientRect().top + (e.snapOffset || 0);
-    scroll.target = Math.max(scroll.target, 0);
+    const destination = scroll.current + e.getBoundingClientRect().top + (e.snapOffset || 0);
+    scroll.target = Math.max(0, Math.min(destination, wrapper.scrollHeight - wrapper.clientHeight));
+    scroll.skipProjectDeck = Math.min(scroll.current, scroll.target) < 2.72 * innerHeight
+      && Math.max(scroll.current, scroll.target) >= 5.48 * innerHeight;
     const timing = scrollTiming(scroll.target);
     emitter.emit("currenTime", { ...timing, scrollTimecode: 1 + scroll.current / innerHeight });
     emitter.emit("mostViewable", timing);

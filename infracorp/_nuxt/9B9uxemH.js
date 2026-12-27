@@ -37368,10 +37368,13 @@ class Earth extends Object3D {
     let atmosGeo = new CircleGeometry(11 / 2);
     let atmosMat = new ShaderMaterial({
       vertexShader,
-      fragmentShader,
+      fragmentShader: fragmentShader.replace(
+        "if (length(center) > 0.97)",
+        "gl_FragColor.a *= atmOpacity;\n    if (length(center) > 0.97)"
+      ),
       uniforms: {
         atmClamp: { value: 0 },
-        atmOpacity: 1,
+        atmOpacity: { value: 1 },
         atmPowFactor: 1,
         atmScale: { value: 1 },
         atmMultiplier: 1
@@ -37975,6 +37978,10 @@ const module = {
       earthDragRotationTarget += e.deltaX / 5;
     });
     opts.scene.add(earth);
+    let projectEarthOpacity = 1;
+    opts.emitter.addEventListener("project-circle-handoff", ({ detail }) => {
+      projectEarthOpacity = detail.opacity;
+    });
     opts.emitter.addEventListener("timecode", (e) => {
       targetTime = e.timecode * 1e3;
     });
@@ -37993,12 +38000,14 @@ const module = {
       if (timeref.value > 3) {
         earthRotation.transform.rotation.y = 0;
       }
-      if (timeref.value < 4.5) {
+      if (timeref.value < 4.5 && projectEarthOpacity > 0) {
         earth.visible = true;
         earth.clouds.rotateY(e.detail.delta * 2e-3 * earthSpeed);
         let offset = e.detail.delta * 2e-3 * earthSpeed / (2 * Math.PI);
         earth.earthMat.userData.shader.uniforms.uv_xOffset.value += offset % 1;
-        earth.clouds.material.opacity = 1 - settingsReactive.earthOpacity;
+        earth.clouds.material.opacity = (1 - settingsReactive.earthOpacity) * projectEarthOpacity;
+        earth.earthMat.opacity = projectEarthOpacity;
+        earth.atmos.material.uniforms.atmOpacity.value = projectEarthOpacity;
         earth.earthMat.userData.shader.uniforms.earthOpacity.value = settingsReactive.earthOpacity;
         earth.atmos.material.uniforms.atmScale.value = settingsReactive.earthAtmScale;
         earth.atmos.material.uniforms.atmClamp.value = settingsReactive.earthGlowClamp;
