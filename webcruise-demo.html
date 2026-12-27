@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebCruise — Scroll demo</title>
+<style>
+:root{color-scheme:light;--ink:#202820;--paper:#f7f3eb;--blue:#2049c0;--line:#25292229}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+#ribbon{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:sticky;top:0;z-index:3;background:#f7f3ebed;border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+nav,.wrap{max-width:1280px;margin:auto;padding-inline:clamp(1.3rem,6vw,6rem)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:4.5rem;gap:1rem}
+nav div{display:flex;gap:clamp(.7rem,3vw,2rem)}
+a{color:inherit;text-underline-offset:.3em}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline}
+.logo,h1,h2,h3{font-family:Georgia,serif;font-weight:400}
+.logo{font-size:clamp(1.25rem,3vw,1.85rem);letter-spacing:-.05em}
+main,footer{position:relative}
+section{border-bottom:1px solid var(--line);padding-block:clamp(4rem,10vw,9rem)}
+.hero{min-height:max(620px,85svh);display:grid;align-items:center}
+.hero .wrap{width:100%}
+.hero-copy{max-width:630px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3.4rem,8.2vw,8.4rem);line-height:.91;letter-spacing:-.075em}
+h2{font-size:clamp(2.7rem,6vw,5.3rem);line-height:1;letter-spacing:-.06em}
+h3{font-size:clamp(1.7rem,3vw,2.7rem);line-height:1.13;letter-spacing:-.035em}
+p{max-width:42ch}
+.hero p,.section-copy{margin-top:1.4rem;font-size:1.1rem}
+.hero a{display:inline-block;color:var(--blue);font-weight:650;margin-top:2rem}
+.work-grid,.concept-grid,.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,4vw,4rem);margin-top:2.25rem}
+article,.preview{overflow:hidden;border-radius:.75rem;border:1px solid var(--line);background:var(--paper)}
+article .details{padding:1.3rem}
+.details p{margin-top:.5rem}
+.sample{min-height:260px;display:grid;align-content:end;gap:.5rem;padding:clamp(1.1rem,4vw,2.9rem)}
+.sample small,.preview small{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+.green{background:radial-gradient(ellipse at 90% 10%,#d4daac,transparent 65%),linear-gradient(125deg,#244238,#8aa18d);color:#fff;text-shadow:0 1px 8px #254032}
+.sky{background:radial-gradient(ellipse at 92% 10%,#f4ead5,transparent 50%),linear-gradient(125deg,#ceddea,#9ebacf)}
+.concept-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:start}
+.preview-stage{border-radius:.75rem;background:#dee6f1;padding:clamp(.7rem,3vw,1.5rem);min-height:350px}
+.preview{width:100%;max-width:100%;margin:auto;transition:max-width .45s ease}
+.preview[data-size=mobile]{max-width:245px}
+.preview-content{background:linear-gradient(130deg,#f4efd9,#dbe2bb);min-height:290px;padding:1.25rem;display:grid;align-content:center;gap:.7rem}
+.preview-content h3{max-width:13ch}
+.preview-content details{margin-top:.5rem}
+.summary,summary{cursor:pointer;color:#173681}
+.concept-actions{display:grid;justify-items:start;gap:1rem}
+button,.button{font:inherit;cursor:pointer;padding:.65rem 1rem;border:1px solid var(--line);border-radius:.35rem;background:#fff;color:var(--ink)}
+button[aria-pressed=true]{background:#dce5ff;color:#172e75;border-color:#91a8e2}
+.primary{background:var(--blue);color:white;border-color:var(--blue);text-decoration:none;display:inline-block}
+.contact{background:#dce8f2e8}
+.contact-grid{margin-top:0}
+form{display:grid;gap:.75rem}
+label{display:grid;gap:.25rem}
+input,select,textarea{width:100%;padding:.6rem .7rem;border:1px solid #6a7f93;border-radius:.3rem;background:#f8fbfd;font:inherit;color:var(--ink)}
+form button{justify-self:start}
+#status{color:#153d72}
+footer .wrap{padding-block:1.5rem;font-size:.9rem}
+:focus-visible{outline:3px solid #284ed4;outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .work-grid,.concept-grid{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+    @keyframes arrive{from{transform:translateY(2rem);opacity:.65}to{transform:translateY(0);opacity:1}}
+  }
+}
+@media(max-width:760px){.hero{min-height:680px;align-items:start;padding-top:5rem}.hero-copy{max-width:540px}.work-grid,.concept-grid,.contact-grid{grid-template-columns:1fr}.concept-actions{order:-1}.sample{min-height:210px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.preview{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="ribbon" aria-hidden="true"></canvas>
+<header><nav aria-label="Main navigation"><a class="logo" href="#top">WebCruise</a><div><a href="#work">Work</a><a href="#concepts">Concepts</a><a href="#contact">Contact</a></div></nav></header>
+<main id="top">
+<section class="hero"><div class="wrap"><div class="hero-copy"><h1>Websites built<br>to keep working.</h1><p>We build new websites and take care of the ones you already have.</p><a href="#contact">Start a project →</a></div></div></section>
+<section id="work"><div class="wrap"><h2>Our work</h2><p class="section-copy">Two fictional examples of how WebCruise could present its projects.</p>
+<div class="work-grid">
+<article><div class="sample green"><small>Website build</small><h3>Greenward</h3></div><div class="details"><p>A service website concept with a clear path from browsing to requesting a consultation.</p></div></article>
+<article><div class="sample sky"><small>Website maintenance</small><h3>Lumen Studio</h3></div><div class="details"><p>A maintenance case study concept showing how an existing inquiry flow could be repaired and tested.</p></div></article>
+</div></div></section>
+<section id="concepts"><div class="wrap"><h2>Find a starting point</h2><p class="section-copy">Try a flexible layout for a local service business.</p>
+<div class="concept-grid">
+<div class="preview-stage"><div class="preview" id="preview" data-size="desktop"><div class="preview-content"><small>Fieldnote · Demo template</small><h3>A little more room to grow.</h3><p>Garden design for everyday spaces.</p><details><summary>Explore services</summary><p>Planting plans, garden consultations, and seasonal care.</p></details></div></div></div>
+<div class="concept-actions"><div role="group" aria-label="Preview size"><button type="button" data-size="desktop" aria-pressed="true">Desktop</button> <button type="button" data-size="mobile" aria-pressed="false">Mobile</button></div><a class="button primary" id="choose" href="#contact">Use this concept →</a></div>
+</div></div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div><h2>Tell us about your project.</h2><p class="section-copy">Try the form with sample details. This preview does not send messages.</p></div>
+<form id="inquiry"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label><label>What do you need?<select name="service"><option>New website</option><option>Help with an existing website</option></select></label><label id="site-field" hidden>Existing website URL<input name="site" type="url" placeholder="https://"></label><label>Project details<textarea name="details" required rows="3"></textarea></label><button class="primary" type="submit">Try inquiry</button><p id="status" role="status"></p></form>
+</div></section></main>
+<footer><div class="wrap">WebCruise · Interaction demo</div></footer>
+<style>[hidden]{display:none!important}</style>
+<script>
+const canvas = document.querySelector('#ribbon');
+const context = canvas.getContext('2d');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const work = document.querySelector('#work');
+const contact = document.querySelector('#contact');
+let framePending = false;
+let width, height, scale;
+
+function renderRibbon() {
+  framePending = false;
+  if (!context) return;
+  context.setTransform(scale, 0, 0, scale, 0, 0);
+  context.clearRect(0, 0, width, height);
+  const scroll = window.scrollY;
+  const mobile = width <= 760;
+  const progress = motion.matches ? 0 : scroll / Math.max(1, contact.offsetTop);
+  const fade = Math.max(0, Math.min(1, (contact.getBoundingClientRect().top - height * .08) / (height * .58)));
+  const drift = Math.min(1, scroll / Math.max(1, work.offsetTop + 100));
+  const centerX = width * (mobile ? .82 - .71 * drift : .76 - .67 * drift);
+  const centerY = height * (mobile ? .78 - .26 * drift : .51);
+  const unit = Math.min(width, height);
+  const radius = unit * (mobile ? .185 : .26);
+  const segments = [];
+  for (let i = 0; i <= 150; i++) {
+    const t = i / 150;
+    const bend = t * 8.3 + progress * 4.7 + .5;
+    const x = centerX + Math.sin(bend) * radius;
+    const y = centerY + (t - .5) * unit * (mobile ? .87 : 1.26);
+    const z = Math.cos(bend) * radius * .7;
+    const twist = t * 9 + progress * 6;
+    const band = unit * (mobile ? .065 : .075);
+    const project = (side) => {
+      const depth = z + side * Math.sin(twist) * band;
+      const perspective = 1 + depth / (unit * 1.35);
+      return [
+        centerX + (x - centerX + side * Math.cos(twist) * band) * perspective,
+        centerY + (y - centerY + side * Math.sin(bend) * band * .43) * perspective
+      ];
+    };
+    segments.push({ left: project(-1), right: project(1), z, twist });
+  }
+  const faces = segments.slice(1).map((end, index) => ({ start: segments[index], end }));
+  faces.sort((a, b) => (a.start.z + a.end.z) - (b.start.z + b.end.z));
+  context.globalAlpha = fade * (1 - drift * .42);
+  for (const { start, end } of faces) {
+    const light = 32 + 24 * Math.abs(Math.cos(end.twist + .65)) + 7 * end.z / radius;
+    const color = 'hsl(224 62% ' + light + '%)';
+    context.beginPath();
+    context.moveTo(...start.left);
+    context.lineTo(...start.right);
+    context.lineTo(...end.right);
+    context.lineTo(...end.left);
+    context.closePath();
+    context.fillStyle = color;
+    context.strokeStyle = color;
+    context.lineWidth = .8;
+    context.stroke();
+    context.fill();
+  }
+  context.globalAlpha = 1;
+}
+
+function scheduleRibbon() {
+  if (!framePending) {
+    framePending = true;
+    requestAnimationFrame(renderRibbon);
+  }
+}
+
+function resizeRibbon() {
+  width = document.documentElement.clientWidth;
+  height = window.innerHeight;
+  scale = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * scale);
+  canvas.height = Math.round(height * scale);
+  scheduleRibbon();
+}
+
+window.addEventListener('resize', resizeRibbon);
+window.addEventListener('scroll', scheduleRibbon, { passive: true });
+motion.addEventListener('change', scheduleRibbon);
+resizeRibbon();
+
+const sizeButtons = document.querySelectorAll('button[data-size]');
+const preview = document.querySelector('#preview');
+for (const button of sizeButtons) {
+  button.addEventListener('click', () => {
+    preview.dataset.size = button.dataset.size;
+    for (const option of sizeButtons) option.setAttribute('aria-pressed', String(option === button));
+  });
+}
+
+const form = document.querySelector('#inquiry');
+const service = form.elements.service;
+const siteField = document.querySelector('#site-field');
+const status = document.querySelector('#status');
+service.addEventListener('change', () => {
+  siteField.hidden = service.selectedIndex === 0;
+  form.elements.site.disabled = siteField.hidden;
+});
+service.dispatchEvent(new Event('change'));
+document.querySelector('#choose').addEventListener('click', () => {
+  const selection = 'I am interested in the Fieldnote concept.';
+  const details = form.elements.details;
+  if (!details.value.includes(selection)) {
+    details.value = [details.value.trim(), selection].filter(Boolean).join('\n\n');
+  }
+});
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  status.textContent = 'The demo inquiry passed validation. No message was sent.';
+});
+</script>
+</body>
+</html>
+
