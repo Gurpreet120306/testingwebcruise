@@ -5,7 +5,11 @@ import { g as getReactivePropertyAsync } from "./DgMwaBu5.js";
 import { M as Motion } from "./_q0Xs_GV.js";
 import { _ as __nuxt_component_1$1 } from "./JSYmDBwJ.js";
 const clampProjectProgress = (value) => Math.max(0, Math.min(1, value));
-const projectCircleHandoff = (timecode) => clampProjectProgress((timecode - 3.72) / 0.28);
+const easeProjectStep = (value) => {
+  const progress = clampProjectProgress(value);
+  return progress * progress * (3 - 2 * progress);
+};
+const projectCircleHandoff = (timecode) => easeProjectStep((timecode - 3.16) / 0.28);
 const _sfc_main$b = {
   name: "Blink",
   components: {
@@ -83,7 +87,8 @@ function _sfc_render$a(_ctx, _cache, $props, $setup, $data, $options) {
         }, null, 8, ["onRoute", "onTimecode", "onLoaded", "payload"])) : createCommentVNode("", true)
       ]),
       _: 1
-    })
+    }),
+    createBaseVNode("canvas", { class: "deep-sea-drift", "aria-hidden": "true" }, null, -1)
   ]);
 }
 const __nuxt_component_0$2 = /* @__PURE__ */ _export_sfc(_sfc_main$b, [["render", _sfc_render$a]]);
@@ -234,36 +239,64 @@ function _sfc_render$7(_ctx, _cache, $props, $setup, $data, $options) {
   }, null, 2);
 }
 const __nuxt_component_2 = /* @__PURE__ */ _export_sfc(_sfc_main$8, [["render", _sfc_render$7], ["__scopeId", "data-v-458c9b24"]]);
-const projectCardPositions = [
-  [-1, -0.5], [0, -0.5], [1, -0.5], [-0.5, 0.5], [0.5, 0.5]
-];
+const initialProjectCard = Math.floor(horizons.length / 2);
+const projectExitStart = 5.64;
+const projectCardsCollapsed = 6.04;
+const projectCircleMergeStart = 6.14;
+const projectCircleMergeEnd = 6.42;
+const projectDeckEnd = 6.59;
 const _sfc_main$7 = {
   data() {
     return {
       settingsProperty: void 0,
       timeref: void 0,
       projectTimecode: 0,
-      skipProjectDeck: false
+      skipProjectDeck: false,
+      projectTurn: 0
     };
   },
   computed: {
+    activeProjectCard() {
+      return ((initialProjectCard + this.projectTurn) % horizons.length + horizons.length) % horizons.length;
+    },
+    projectSplitProgress() {
+      if (this.projectTimecode >= projectCircleMergeStart) {
+        return easeProjectStep((projectCircleMergeEnd - this.projectTimecode)
+          / (projectCircleMergeEnd - projectCircleMergeStart));
+      }
+      return easeProjectStep((this.projectTimecode - 3.38) / 0.62);
+    },
     projectCardProgress() {
-      const progress = clampProjectProgress((this.projectTimecode - 4) / 1.52);
+      const progress = this.projectTimecode >= projectExitStart
+        ? clampProjectProgress((projectCardsCollapsed - this.projectTimecode)
+          / (projectCardsCollapsed - projectExitStart))
+        : clampProjectProgress((this.projectTimecode - 4) / 1.52);
       return progress + progress ** 2 * (1 - progress);
     },
     projectDeckOpacity() {
       if (this.skipProjectDeck) return 0;
-      const exit = clampProjectProgress((this.projectTimecode - 5.72) / 0.76);
-      return projectCircleHandoff(this.projectTimecode) * (1 - exit * exit * (3 - 2 * exit));
+      return projectCircleHandoff(this.projectTimecode)
+        * (1 - easeProjectStep((this.projectTimecode - projectCircleMergeEnd)
+          / (projectDeckEnd - projectCircleMergeEnd)));
     }
   },
   methods: {
     updateProjectTimecode({ scrollTimecode, skipProjectDeck }) {
       this.projectTimecode = scrollTimecode;
       this.skipProjectDeck = skipProjectDeck;
+      if (scrollTimecode < 4 || scrollTimecode >= projectDeckEnd) {
+        this.projectTurn = 0;
+      }
     },
-    scrollToProject(id) {
-      this.$scrollTo(document.getElementById(id));
+    stepProjectCard(direction) {
+      this.projectTurn += direction;
+    },
+    selectProjectCard(id, slot) {
+      if (slot === 0) {
+        this.$scrollTo(document.getElementById(id));
+      } else if (Math.abs(slot) === 1) {
+        this.stepProjectCard(slot);
+      }
     }
   },
   beforeUnmount() {
@@ -315,7 +348,8 @@ const _hoisted_4$6 = { ref: "second_step" };
 function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
   const progress = $options.projectCardProgress;
   const deckOpacity = $options.projectDeckOpacity;
-  const cardsReady = progress > 0.84 && deckOpacity > 0.65;
+  const closing = $data.projectTimecode >= projectExitStart;
+  const cardsReady = progress > 0.96 && !closing;
   return openBlock(), createElementBlock("div", _hoisted_1$6, [
     $data.settingsProperty && $data.timeref > 1 ? (openBlock(), createElementBlock("div", {
       key: 0,
@@ -323,8 +357,8 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
       style: normalizeStyle({
         "--progress": $data.settingsProperty.ovfhProgress,
         "--y": $data.settingsProperty.ovfhY,
-        "--opacity": $options.skipProjectDeck ? 0
-          : $data.settingsProperty.ovfhOpacity * (1 - clampProjectProgress(progress * 2.4))
+        "--opacity": $options.skipProjectDeck || closing ? 0
+          : $data.settingsProperty.ovfhOpacity * (1 - easeProjectStep(progress / 0.32))
       })
     }, [
       createBaseVNode("h1", {
@@ -338,35 +372,79 @@ function _sfc_render$6(_ctx, _cache, $props, $setup, $data, $options) {
     ], 4)) : createCommentVNode("", true),
     createBaseVNode("div", _hoisted_4$6, null, 512),
     deckOpacity > 0 ? (openBlock(), createElementBlock("nav", {
-        class: normalizeClass(["project-deck", cardsReady && "project-deck--ready"]),
+        class: normalizeClass([
+          "project-deck",
+          cardsReady && "project-deck--ready",
+          closing && "project-deck--closing"
+        ]),
         "aria-label": "Explore our projects",
         inert: !cardsReady,
         style: normalizeStyle({
           "--deck-progress": progress,
+          "--split-progress": $options.projectSplitProgress,
           "--deck-opacity": deckOpacity,
-          "--card-content": clampProjectProgress((progress - 0.45) / 0.55)
+          "--card-content": easeProjectStep((progress - 0.52) / 0.48),
+          "--fan-progress": easeProjectStep((progress - 0.12) / 0.88),
+          "--project-turn-angle": $data.projectTurn * (360 / horizons.length) + "deg"
         })
-      }, horizons.map((project, index) => {
-        const [mobileColumn, mobileRow] = projectCardPositions[index];
-        const label = _ctx.$t(project.copy + ".title").replace(/\.$/, "");
+      }, [
+      ...horizons.map((project, index) => {
+        const introSlot = index - initialProjectCard;
+        const slot = (index - $options.activeProjectCard + horizons.length + initialProjectCard)
+          % horizons.length - initialProjectCard;
+        const ringSlot = closing ? slot : introSlot;
+        const active = slot === 0;
+        const adjacent = Math.abs(slot) === 1;
         return createBaseVNode("a", {
           key: project.id,
-          class: "project-deck__card",
+          class: normalizeClass([
+            "project-deck__card",
+            active && "project-deck__card--front",
+            adjacent && "project-deck__card--adjacent"
+          ]),
           href: "#" + project.id,
-          onClick: withModifiers(() => $options.scrollToProject(project.id), ["prevent"]),
+          role: adjacent ? "button" : undefined,
+          tabindex: cardsReady && (active || adjacent) ? 0 : -1,
+          "aria-label": adjacent ? "Show " + project.name : project.name,
+          "aria-describedby": active ? "project-description-" + project.id : undefined,
+          "aria-hidden": active || adjacent ? undefined : "true",
+          onClick: withModifiers(() => $options.selectProjectCard(project.id, slot), ["prevent"]),
+          onKeydown: (event) => {
+            if (adjacent && event.key === " ") {
+              event.preventDefault();
+              $options.selectProjectCard(project.id, slot);
+            }
+          },
           style: normalizeStyle({
-            "--slot": index - 2,
-            "--mobile-column": mobileColumn,
-            "--mobile-row": mobileRow
+            "--ring-slot": ringSlot,
+            "--project-base-angle": introSlot * (360 / horizons.length) + "deg",
+            "--ring-delay": Math.abs(ringSlot) * 0.12,
+            "--ring-center": ringSlot === 0 ? 1 : 0
           })
         }, [
           createBaseVNode("span", { class: "project-deck__face" }, [
-            createBaseVNode("span", { class: "project-deck__art", "aria-hidden": "true" }),
-            createBaseVNode("span", { class: "project-deck__label" }, label),
+            createBaseVNode("strong", { class: "project-deck__label" }, project.name),
+            createBaseVNode("span", {
+              class: "project-deck__description",
+              id: "project-description-" + project.id
+            }, _ctx.$t(project.copy + ".description")),
             createBaseVNode("span", { class: "project-deck__arrow", "aria-hidden": "true" }, "↗")
           ])
-        ]);
-      }), 16)) : createCommentVNode("", true)
+        ], 16);
+      }),
+      createBaseVNode("div", { class: "project-deck__controls" }, [
+        createBaseVNode("button", {
+          type: "button", "aria-label": "Previous project", disabled: !cardsReady,
+          onClick: () => $options.stepProjectCard(-1)
+        }, "←", 16),
+        createBaseVNode("span", { class: "project-deck__status", "aria-live": "polite" },
+          horizons[$options.activeProjectCard].name, 1),
+        createBaseVNode("button", {
+          type: "button", "aria-label": "Next project", disabled: !cardsReady,
+          onClick: () => $options.stepProjectCard(1)
+        }, "→", 16)
+      ])
+      ], 16)) : createCommentVNode("", true)
   ]);
 }
 const __nuxt_component_3 = /* @__PURE__ */ _export_sfc(_sfc_main$7, [["render", _sfc_render$6]]);

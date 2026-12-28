@@ -5,6 +5,14 @@
   --ocean-glass-fill: linear-gradient(148deg, #b9ffff27, #2b91b22b 37%, #092d439e);
   --ocean-glass-edge: #acf0ff55;
   --ocean-glass-shadow: inset 0 1px 1px #e0ffff5e, inset 0 -8px 18px #0321324f, 0 12px 32px #02172455;
+  --ocean-panel-gradient: linear-gradient(145deg, #effbff22, #c1e8f612 45%, #c1e8f604);
+  --ocean-panel-rgb: 235 249 255;
+  --ocean-panel-alpha: .045;
+  --ocean-panel-filter: blur(7px) saturate(120%);
+  --ocean-panel-edge: #e4f8ff59;
+  --ocean-panel-heading: #fff;
+  --ocean-panel-shadow: inset 0 1px 1px #fff9ec57, inset 0 -1px 1px #b1aaff32,
+    0 13px 26px #07091856;
 }
 
 html:root,
@@ -30,6 +38,20 @@ div[data-v-8f891b8b]::after {
     linear-gradient(160deg, transparent 35%, #032d4361);
 }
 
+body:has(> .deep-sea-drift) {
+  isolation: isolate;
+}
+
+.deep-sea-drift {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 #home .ic-header-gradient[data-v-765fa2a4] {
   background-image: linear-gradient(180deg, transparent, var(--ocean-deep));
 }
@@ -46,13 +68,37 @@ div[data-v-8f891b8b]::after {
   background-color: #061f2ca8;
 }
 
-#from-visions-to-lasting-value .ic-card-wrapper .ic-card-content[data-v-4764da02],
-#from-visions-to-lasting-value .ic-card-wrapper .ic-card-content[data-v-b243e1ae],
-#people .ic-card-wrapper .ic-card-content,
-#contacts .ic-card-wrapper .ic-card-content,
-#__nuxt .ic-manthica .ic-m-card,
+#__nuxt #from-visions-to-lasting-value .ic-card-content,
+#__nuxt #people .ic-team-placeholder,
+#__nuxt #contacts .ic-card-content,
+#__nuxt .ic-manthica .ic-m-card {
+  background: var(--particle-glows, linear-gradient(transparent, transparent)),
+    var(--ocean-panel-gradient), rgb(var(--ocean-panel-rgb) / var(--ocean-panel-alpha));
+  border: 1px solid var(--ocean-panel-edge);
+  border-radius: 22px;
+  box-shadow: var(--ocean-panel-shadow);
+  -webkit-backdrop-filter: var(--ocean-panel-filter);
+  backdrop-filter: var(--ocean-panel-filter);
+}
+
+#__nuxt #from-visions-to-lasting-value .ic-card-content,
+#__nuxt #people .ic-card-content,
+#__nuxt #contacts .ic-card-content,
+#__nuxt .ic-manthica .ic-m-card {
+  justify-content: center;
+  text-align: center;
+}
+
+#__nuxt #from-visions-to-lasting-value .ic-card-content h3,
+#__nuxt #people .ic-card-content h3,
+#__nuxt #contacts .ic-card-content h3,
+#__nuxt .ic-manthica .ic-m-card :is(h2, h3) {
+  margin-bottom: .65em;
+  color: var(--ocean-panel-heading);
+}
+
 #__nuxt header nav .ic-nav-dropdown-menu {
-  background: var(--ocean-glass-fill);
+  background: linear-gradient(148deg, #145668d9, #08283adb);
   border: 1px solid var(--ocean-glass-edge);
   border-radius: 22px;
   box-shadow: var(--ocean-glass-shadow);
@@ -60,12 +106,16 @@ div[data-v-8f891b8b]::after {
   backdrop-filter: blur(16px) saturate(150%);
 }
 
-#__nuxt header nav .ic-nav-dropdown-menu {
-  background: linear-gradient(148deg, #145668d9, #08283adb);
-}
-
 #people .ic-card-wrapper .ic-card-content img {
   border-color: var(--ocean-glass-edge);
+}
+
+#people .ic-team-placeholder > .ic-card-content {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 #__nuxt .ic_scroller .ic_thumb {

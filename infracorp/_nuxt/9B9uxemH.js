@@ -38011,7 +38011,7 @@ const module = {
         earth.earthMat.userData.shader.uniforms.earthOpacity.value = settingsReactive.earthOpacity;
         earth.atmos.material.uniforms.atmScale.value = settingsReactive.earthAtmScale;
         earth.atmos.material.uniforms.atmClamp.value = settingsReactive.earthGlowClamp;
-        earth.setDelta(settingsReactive.earthDelta, settingsReactive.earthScaleDelta);
+        earth.setDelta(settingsReactive.earthDelta * projectEarthOpacity, settingsReactive.earthScaleDelta);
         earthRotation.___weight = settingsReactive.earthRotation;
         earthDragRotation.___weight = settingsReactive.earthRotation;
       } else {
